@@ -26,6 +26,9 @@ not build. Detail belongs in the personal documents; this one gives the full pic
   seen than read.
 - **Results and how to read them.** The key numbers to remember, what they mean and what they do not mean, and
   the limitations.
+  - The handed-in report and deck show limits only as short inline notes (the rules in `SKILL.md`). The study
+    documents are where every limitation, every comparison the project does not win and every open question is
+    written out in full, each with an answer the presenter can give.
 - **A map of the deliverables.** Which report section and which slides cover which part.
 - **A glossary of the project's terms,** each with its English original. The handed-in report and deck usually
   use the English terms, so the reader must know both.

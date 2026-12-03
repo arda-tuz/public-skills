@@ -55,7 +55,32 @@ Run all of them on the final versions. Fix what they find, and run them again af
   nothing in them sounds assembled.
 - **Study documents are exempt.**
 
-## 4. Everything agrees
+## 4. The work is presented with confidence
+
+Run these on the report sources and the deck, speaker notes included. Study documents are exempt.
+
+- **No weakness sections.** No heading, paragraph title or slide title may match:
+
+  ```bash
+  grep -rniE 'threats? to validity|limitations?|not achieved|negative results?|weakness|shortcoming' <files>
+  ```
+
+  Read the hits in running text too. A limit is one clause or one sentence next to the result it qualifies, worded as
+  scope, a condition or a next step.
+- **No self-criticism.** Read every hit in context, and rewrite a sentence that runs the project or its ideas down:
+
+  ```bash
+  grep -rniE 'unfortunately|overstate|no (advantage|superiority|protection)|not (yet )?practical|fails? to|only (a|an) |merely|too (slow|coarse|expensive)|weaker' <files>
+  ```
+
+- **Every comparison names its winner.** For each table and figure that sets the project against something else:
+  - the text states each point where the project is ahead, with its number;
+  - no sentence claims a win the numbers do not show: check the interval or the margin in the fact sheet;
+  - the abstract and the conclusion carry the same wins.
+- **Numbers sit in tables and figures.** Read the results once more for sentences that list several values. Move such
+  a list into a table or a figure, and leave in the text only what the reader should see in it.
+
+## 5. Everything agrees
 
 - **Numbers.** Every number in the deck and study documents appears in the fact sheet and in the report, with the
   same value and the same rounding.
@@ -66,10 +91,10 @@ Run all of them on the final versions. Fix what they find, and run them again af
 - **Story mode, when on.** Every deliverable states the spine of `notes/story.md` in the same order and with the same
   numbers: in the abstract and the conclusion, on the first and last content slides, and in the study documents.
   - Outcomes are grouped by category.
-  - Each category names what it did not achieve; a closing cross-cutting category may state its limits inline.
+  - No category has a "not achieved" part; a limit appears once, inline with the result it qualifies.
   - No deliverable mentions the mode itself.
 
-## 5. Deliver
+## 6. Deliver
 
 - **The files.** Put the final files in `deliverables/` under the agreed names.
 - **The summary.** Give the user a short summary:

@@ -3,7 +3,7 @@ name: project-report-and-slide-creation
 description: Turns a finished project in the workspace into its academic deliverables, end to end and unattended after one round of questions. It writes an IEEE-format LaTeX report (proposal, interim/status or final), kept in sync with and compiled on Overleaf. It draws data figures with the scientific-figure-making skill where they serve the paper best. It builds the presentation deck (.pptx and .pdf) with the slides skill. It writes personal study documents (a project primer, a per-person study guide, a minute-by-minute presentation script, a demo runbook and cheat sheet, and likely questions with answers). It runs the project when results are missing and runs one literature research round when the existing sources are not enough. On request it structures every deliverable around one storyline, from the big picture to the details. Use it whenever the user wants a report, paper, write-up, proposal, interim or status report, presentation, slides, or material to prepare for presenting or demoing a project, solo or team, even if they only say "raporu yaz", "sunumu hazırla" or "write the final report".
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Project report and slide creation
@@ -57,7 +57,7 @@ Before anything else, read `settings.md`. It holds the research team's models an
 Story mode structures every deliverable around one storyline:
 - the big picture;
 - a few categories;
-- for each category, what was aimed for, achieved and not achieved;
+- for each category, what was aimed for, what was achieved and where the project is ahead;
 - the evidence, simple before detailed.
 
 It is off until the user turns it on, and it never changes a fact.
@@ -106,7 +106,18 @@ again after the facts change.
 **Every number and every source is real.**
 - Every number in a deliverable traces to a result file, a log or a run you made.
 - Every citation comes from the project's own sources or from the verified research folder.
-- When something cannot be supported, leave it out or state it as a limitation. Never estimate it or cite from memory.
+- When something cannot be supported, leave it out, or narrow the claim to what the evidence shows. Never estimate it or cite from memory.
+
+**The report and the deck present the work with confidence.**
+- **No section about the work's own weaknesses.** They carry no "Threats to Validity", "Limitations", "Not achieved", "Negative results" or similar section, subsection, headed paragraph or slide, unless the user explicitly asks for one in this run.
+  - If a course document requires such a section, still leave it out, and name that requirement in the final summary so the user can decide.
+- **Limits are minimal and inline.** A limit the reader needs is stated once, as a clause or a single sentence next to the result it qualifies, worded as scope, a condition or a next step.
+  - It never criticizes the project or its ideas.
+  - Limits are not collected in the abstract, the introduction or the conclusion. A conclusion may end with next steps instead.
+- **Wins are stated plainly.** Wherever a comparison shows the project ahead, say so in so many words, with the number, and lead with it: in the sentence, and in the heading, the caption, the abstract and the conclusion where it fits. Wins get no section of their own either; they sit with their evidence.
+- **Only real wins.** A difference the evidence does not support, such as an interval that includes zero or a setting that is not comparable, is not a win. Report it as equal, or give the measurement, and claim nothing more. Tables and figures still show every measured number, also where another system is ahead.
+- **Several numbers go in a table or a figure.** Two or more related numbers or statistics are given as a table, a data figure or a plot, not as running text (`references/figures.md`). The text says what to see and keeps to the one or two numbers that carry the claim.
+- **The full list stays in the notes.** The fact sheet records every limitation, and the study documents explain them, so the authors can answer questions about them.
 
 **There is at most one research round per run.**
 - Decide everything the round must answer before starting it.

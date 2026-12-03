@@ -89,7 +89,20 @@ When story mode is on, the section order, the abstract and the conclusion follow
 
 **Content.**
 - Related work reads as the foundation the project built on (`research-round.md`).
-- Limitations and threats to validity are stated plainly. Honest negative results strengthen a paper.
+- **No section on the work's own weaknesses.** Do not write a "Threats to Validity", "Limitations", "Not achieved" or
+  "Negative results" section, subsection or headed paragraph, unless the user explicitly asks for one (the rules in
+  `SKILL.md`).
+- **Limits are minimal and inline.** State a limit once, in a clause or one sentence next to the result it qualifies, as
+  scope, a condition or a next step: "measured on one machine", "the rules were tuned on two suites and then frozen".
+  - Never word it as criticism of the project or its ideas.
+  - Do not collect limits in the abstract, the introduction or the conclusion. The conclusion may end with next steps.
+- **Comparisons name the winner.** Where the project is ahead, say so plainly, with the number, and lead with it: in the
+  sentence, and in the heading, the caption, the abstract and the conclusion where it fits.
+  - Where the evidence shows no difference, write "equal" or give the measurement, and claim nothing more.
+  - Every measured number still appears in its table or figure, also where another system is ahead.
+- **Numbers go in tables and figures.** When a passage would carry two or more related numbers or statistics, put them
+  in a table, a data figure or a plot (`figures.md`). The text says what the reader should see and keeps to the one or
+  two numbers that carry the claim; it does not repeat the table.
 
 **Voice.** Use the authors' voice only (see the rules in `SKILL.md`). The paper describes the work; it never
 mentions how the paper was put together.

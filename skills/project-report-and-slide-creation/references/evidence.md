@@ -68,9 +68,14 @@ Use the project's outputs where they hold up. Do not regenerate them for their o
   window size, with realistic data on screen.
 - **Code.** Show it only when the code itself is the point. Use a short listing, pseudocode (`algorithmic`), or
   an image of a longer excerpt.
-- **Tables.** Use them for exact numbers that will be compared. Write them as booktabs tables in `tables/`.
+- **Tables.** Use them for exact numbers that will be compared, and whenever a passage would otherwise list two or
+  more related numbers. Write them as booktabs tables in `tables/`.
 - **Comparisons with published work.** These come from the research folder's `comparisons.md`. State honestly how
   comparable each setting is.
+- **Comparisons in general.** For every comparison, work out where the project is ahead and what supports it: a
+  paired difference with its interval, or a clear margin under the same conditions. Record it in the fact sheet. The
+  deliverables state these wins plainly and claim no others (the rules in `SKILL.md`). When the project's own result
+  files hold a stronger form of the evidence, such as a paired interval, use it.
 
 ## The balance rule
 

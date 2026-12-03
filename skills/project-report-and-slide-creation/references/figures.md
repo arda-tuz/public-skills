@@ -61,7 +61,11 @@ required. A report without a single figure from it is right when tables and diag
 **When LaTeX alone falls short, the sub-skill is the strongest choice.** That covers scatter plots with error bars,
 heatmaps with colorbars, radar charts, dense multi-panel grids and bars with many series.
 
-**When a figure is overkill, use a sentence or a table row.** Two or three numbers rarely need a chart.
+**Numbers do not stay in running text.** Two or more related numbers or statistics go in a table or a figure; a
+single number can stay in its sentence. The text then says what to see and does not repeat the values.
+
+**When a figure is overkill, use a table.** Two or three numbers rarely need a chart: a small table, or a row in a
+table that already exists, carries them.
 
 **Tie-breakers:**
 - **Figure and table.** Use both for the same result only when each carries something the other does not: the
@@ -106,6 +110,8 @@ their final size instead. Where the two conflict, the paper decides only these p
 - **Bars.** Bar axes start at zero.
 - **Narrower axes.** Tighten an axis range only for points and lines.
 - **Uncertainty.** Show intervals whenever the results have them.
+- **Then emphasis.** Mark the project's own row, column or series, with bold type in a table and the accent color in a
+  figure, so the reader sees at a glance where it is ahead. Every other system's numbers stay in the visual.
 
 **Slides.** A deck re-renders the same scripts at slide size. There, the sub-skill's large-canvas defaults usually
 fit as they are.

@@ -17,7 +17,9 @@ documents never contradict each other. Shape it as you like, but it should hold:
 - what the system is, and its components with the names you will use everywhere (one name per concept);
 - the data, the methods and the evaluation setup;
 - every number that may appear, with its value, unit and source (file, command or run), and where it is used;
-- the contributions, the limitations, and the honest negative results;
+- the contributions, and every comparison in which the project is ahead, with its number and what supports it;
+- the limitations and the negative results, in full. The handed-in report and deck show only a little of them (the
+  rules in `SKILL.md`), but the study documents and the authors' answers need the complete list;
 - the people and their parts;
 - the scope of each report kind (below).
 
@@ -31,7 +33,7 @@ Write each kind as what it is, whatever state the project is in today.
   the work plan and timeline, the expected outcomes and the risks.
 - **Interim or status report.** What is done up to the milestone, with its evidence. What remains and how it
   will be done. Deviations from the proposal, and risks.
-- **Final report.** The complete work: full evaluation, discussion, limitations and conclusion.
+- **Final report.** The complete work: full evaluation, discussion and conclusion.
 - **Course-specific kinds.** Follow the user's or the course's definition. When it is vague, the kinds above are
   the default reading.
 

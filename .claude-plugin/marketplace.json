@@ -40,7 +40,7 @@
     },
     {
       "name": "project-report-and-slide-creation",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "Turns a finished project into an IEEE LaTeX report on Overleaf, a presentation deck and study documents, after one round of questions",
       "source": "./",
       "strict": false,

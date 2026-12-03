@@ -29,6 +29,9 @@ says how to handle a conflict.
     followed right after the Turkish word by its original English term in parentheses, for example "çapraz
     doğrulama (cross-validation)". Jargon borrowed from English also gets its English form in parentheses.
 - Story mode: offer it once, at the end of the first run's summary. Other choices the user may write here: always on, never offer.
+- Limitations in the report and the deck: no section, subsection or slide of their own; short inline notes only. Wins in
+  comparisons are stated plainly, and several numbers go in a table or a figure. To get a limitations or
+  threats-to-validity section in one run, ask for it in that run.
 - Report length: decided by the content. When the user gives a page limit, the PDF meets it, references included.
 - File names:
   - `<kind>-report.pdf`, for example `final-report.pdf`;

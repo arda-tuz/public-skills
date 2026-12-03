@@ -26,9 +26,15 @@ technical detail.
 3. the components or methods, grouped into a few families rather than listed one by one;
 4. how the work was evaluated;
 5. the results;
-6. what they mean, and the limitations;
+6. what they mean, and where the project is ahead;
 7. the conclusion;
 8. the demo, if there is one, then questions.
+
+**Confidence.** The deck follows the same rules as the report (`SKILL.md`):
+- no slide lists limitations, threats to validity or what was not achieved;
+- a limit the audience needs is one short phrase on the slide of the result it qualifies;
+- every comparison slide says in its title or its main line where the project is ahead, with the number;
+- several numbers go in a table or a chart, never in bullet text.
 
 **Language and layout.**
 - Use simple but academic language and one message per slide.
