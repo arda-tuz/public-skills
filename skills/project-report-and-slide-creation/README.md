@@ -35,7 +35,7 @@ The research round uses Claude Code's Workflow tool. The Overleaf cookie stays i
 
 ## Status
 
-The report path has been used end to end on a real project, from the questions to the Overleaf compile, and once more with the figure policy and `scientific-figure-making`. The deck, the study documents and the research workflow have not been run on a real project yet. The plugin install, with `scientific-figure-making` arriving as a dependency and moving to a new upstream commit on update, was tested in a clean Claude Code home. The run of show and the choice between live and video were tried on a small example project: a first run for a video, then a switch to live, which changed only the delivery page and left the run of show, the deck and the script text byte for byte the same. The run of show loads in `ai-video-presentation` as it stands. No video has been built through this hand-over on a real project yet.
+The report path has been used end to end on a real project, from the questions to the Overleaf compile, and once more with the figure policy and `scientific-figure-making`. The plugin install, with `scientific-figure-making` arriving as a dependency and moving to a new upstream commit on update, was tested in a clean Claude Code home. The run of show and the choice between live and video were tried on a small example project: a first run for a video, then a switch to live, which changed only the delivery page and left the run of show, the deck and the script text byte for byte the same. The run of show loads in `ai-video-presentation` as it stands. No video has been built through this hand-over on a real project yet.
 
 ## Install
 
