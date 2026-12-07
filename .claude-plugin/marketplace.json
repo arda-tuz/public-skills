@@ -48,6 +48,14 @@
       "dependencies": ["scientific-figure-making"]
     },
     {
+      "name": "ai-video-presentation",
+      "version": "1.0.0",
+      "description": "Makes a presentation video from webcam recordings: cuts the speech, shows the right slide or a live demo for every sentence, adds the webcam and measures the result",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/ai-video-presentation"]
+    },
+    {
       "name": "scientific-figure-making",
       "description": "Publication-ready matplotlib figures in the figures4papers house style. Third-party, CC BY-NC 4.0, fetched from its own repository as a dependency of project-report-and-slide-creation",
       "source": {

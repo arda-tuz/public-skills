@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Video Presentation"
+  short_description: "Presentation video from webcam recordings, slides and a live demo, solo or group"
+  default_prompt: "Use $ai-video-presentation to make the presentation video from the webcam recordings in raw/ and the slides in this folder. Tell me first how you will make it."

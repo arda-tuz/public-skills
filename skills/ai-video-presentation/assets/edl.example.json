@@ -1,0 +1,14 @@
+{
+ "who": "deniz",
+ "about": "Recording of 12 March. Times are seconds in the recording, read from work/deniz/transcript.txt; cut.py moves every edge into the pause next to it.",
+ "tighten": {"longerThan": 0.6, "to": 0.36},
+ "segments": [
+  {"id": "A1", "keep": [[6.4, 34.9]]},
+  {"id": "A2", "keep": [[41.2, 63.9], [71.4, 96.1]]},
+  {"id": "B2", "keep": [[104.0, 138.7]], "tail": 0.4}
+ ],
+ "dropped": [
+  {"id": "A2", "from": 63.9, "to": 71.4, "text": "Each agent serves, sorry, each agent takes one caller at a time.", "why": "restarted; the complete sentence that follows is kept"}
+ ],
+ "keptOnRequest": []
+}

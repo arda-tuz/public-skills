@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>slide stage</title>
+<!-- One slide of the deck as the picture of a scene of the guided style: stage.html?img=<file url of the 1600 x 900 slide picture> -->
+<style>
+  html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; background: #ffffff; cursor: none; }
+  img { display: block; width: 1600px; height: 900px; }
+</style>
+<img id="slide" alt="">
+<script>
+  document.getElementById('slide').src = new URLSearchParams(location.search).get('img');
+</script>

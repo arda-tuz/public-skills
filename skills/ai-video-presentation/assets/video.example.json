@@ -1,0 +1,44 @@
+{
+ "title": "Queue Simulator",
+ "byline": "team Quorum",
+ "subtitle": "A discrete-event simulator for service desks",
+ "output": "queue-demo",
+ "style": "guided",
+ "language": "en",
+ "hints": "Queue Simulator, Erlang C, M/M/c, service desk, Deniz Kaya, Robin Aydin.",
+ "deck": "slides.pdf",
+ "members": [
+  {"id": "deniz", "name": "Deniz Kaya", "crop": [240, 120, 1280, 720]},
+  {"id": "robin", "name": "Robin Aydin"}
+ ],
+ "sections": [
+  {"key": "A", "title": "Problem and model"},
+  {"key": "B", "title": "Live run"},
+  {"key": "C", "title": "Results"}
+ ],
+ "labels": {"team": "Team", "sections": "Sections", "speaking": "Speaking", "part": "Part"},
+ "theme": {
+  "canvas": "#F5F6F8", "sheet": "#FFFFFF", "subtle": "#E9EBEF", "hairline": "#E2E5EA",
+  "text": "#111827", "second": "#374151", "dim": "#6B7280",
+  "accent": "#2563EB", "accentText": "#1D4ED8", "wash": "#EAF1FF", "accentSoft": "#CFE0FF"
+ },
+ "plain": {"webcam": {"corner": "auto", "width": 320, "margin": 20, "nameTag": false}, "pointer": 1.6},
+ "demo": {
+  "base": "http://localhost:8080",
+  "start": "/runs",
+  "pointer": [900, 610],
+  "viewport": [1600, 900],
+  "storage": [{"where": "session", "key": "app.token", "env": "APP_TOKEN"}],
+  "watch": {"finished": "Run finished"},
+  "vars": {"new": "5"},
+  "dryVars": {"new": "2"},
+  "files": {"sample": "data/arrivals.csv"}
+ },
+ "parts": [
+  {"id": "A1", "who": "deniz", "section": "A", "slide": 1, "seconds": 30},
+  {"id": "A2", "who": "deniz", "section": "A", "slide": 2, "seconds": 45},
+  {"id": "B1", "who": "robin", "section": "B", "demo": true, "seconds": 40},
+  {"id": "B2", "who": "deniz", "section": "B", "demo": true, "seconds": 35},
+  {"id": "C1", "who": "robin", "section": "C", "slide": 3, "seconds": 40}
+ ]
+}
