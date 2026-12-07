@@ -23,6 +23,8 @@ Skim enough to know what to ask. Deep reading comes later, in `scope.md`.
 - **Timeline:** tags, milestones and dates. They matter when a proposal or interim report must cover only part
   of the work.
 - **Demo:** a web UI, CLI, notebook or service; the ports it uses; data it needs; how long it takes to start.
+- **The video skill:** whether `ai-video-presentation` is among the skills available to you. It decides what
+  can be asked about a talk delivered as a video (`video.md`).
 - **Cost of running:** experiments that call paid APIs, need credentials or hardware, or take hours.
 - **An earlier run of this skill:** `deliverables/notes/` (intake answers, fact sheet) and `deliverables/research/`.
 
@@ -51,14 +53,26 @@ Typical items, each only when still unknown:
    - confirm the split you found, or ask for it;
    - who presents which part;
    - who runs the demo.
-5. **Presentation:** length in minutes, live or recorded, slide limit, language, required topics (for example
-   technologies, team roles, a demo), and the audience.
+5. **Presentation:**
+   - length in minutes (without a limit, plan about a minute a slide and say so), slide limit, required topics
+     (for example technologies, team roles, a demo), and the audience (without an answer: the course's
+     instructor and class);
+   - the language of the slides and the language that is spoken, which can differ (defaults in `settings.md`);
+   - how it is delivered (`SKILL.md`, "Live or video"). Ask this whenever a deck or a script is among the
+     deliverables, as a choice between two:
+     - *live*: the presenters give the talk themselves, in a room, on a call, or in a recording they make on
+       their own;
+     - *video*: the presenters only read their text to a webcam, and the video is built from those recordings
+       with the `ai-video-presentation` skill.
+
+     Ask the few extra questions of a video in this same round, marked as "only for a video", because the
+     answer to the choice is not known yet (`video.md`, "At intake").
 6. **Study documents:** for whom, and which sections each one gets: the study of their own part, the
-   presentation script, the demo runbook, the cheat sheet, likely questions. Also the language, with its default
-   and the term rule in `settings.md`.
+   presentation script, the demo runbook, likely questions. A demo cheat sheet is a separate file, chosen the
+   same way. Also the language, with its default and the term rule in `settings.md`.
 7. **Overleaf:** the project name for each report and the `overleaf_session2` cookie value, or "local only".
 8. **Approvals:** running anything that costs money, uses the user's API keys, or runs for a long time, if the
-   evidence step needs it.
+   evidence step needs it, or if a video needs a real run of the demo (`video.md`).
 9. **Output folder**, if `deliverables/` does not suit.
 
 ### Which instruction wins
@@ -79,7 +93,8 @@ This order is about instructions. For facts, the code and the results win over e
 
 ## 3. Record the answers, then work
 
-- Write the answers to `deliverables/notes/intake.md`, without the cookie.
+- Write the answers to `deliverables/notes/intake.md`, without the cookie. The delivery of the talk is one line
+  there: `Presentation delivery: live` or `Presentation delivery: video`.
 - Check the Overleaf access straight away (`references/overleaf.md`). An expired cookie is cheaper to fix now
   than at the end.
 - From here on, decide for yourself.

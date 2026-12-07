@@ -28,6 +28,12 @@ says how to handle a conflict.
   - the study documents, which are not handed in, are in Turkish. Every scientific, academic or technical term is
     followed right after the Turkish word by its original English term in parentheses, for example "çapraz
     doğrulama (cross-validation)". Jargon borrowed from English also gets its English form in parentheses.
+- Spoken language of a talk: the language of the study documents, which is the presenters' own. It can differ from
+  the deck's. The script is always written in the spoken language.
+- Presentation delivery: ask at intake whenever a deck or a script is among the deliverables; without an answer it is
+  live. Other choices the user may write here: always live, always video.
+- Speaking pace for planning a talk: the presenter's own pace when it is known. Otherwise about 130 words a minute in
+  English and about 115 to 125 in Turkish, with the whole talk planned at about 90 % of its time limit.
 - Story mode: offer it once, at the end of the first run's summary. Other choices the user may write here: always on, never offer.
 - Limitations in the report and the deck: no section, subsection or slide of their own; short inline notes only. Wins in
   comparisons are stated plainly, and several numbers go in a table or a figure. To get a limitations or
@@ -38,4 +44,5 @@ says how to handle a conflict.
   - `presentation.pptx` and `presentation.pdf`;
   - `general-study-document.pdf`;
   - `<first-name>-study-document.pdf`;
-  - `<first-name>-demo-cheat-sheet.pdf`.
+  - `<first-name>-demo-cheat-sheet.pdf`;
+  - `video/out/presentation-<style>.mp4`, when the talk is delivered as a video.

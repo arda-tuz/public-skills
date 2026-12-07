@@ -1,9 +1,9 @@
 ---
 name: project-report-and-slide-creation
-description: Turns a finished project in the workspace into its academic deliverables, end to end and unattended after one round of questions. It writes an IEEE-format LaTeX report (proposal, interim/status or final), kept in sync with and compiled on Overleaf. It draws data figures with the scientific-figure-making skill where they serve the paper best. It builds the presentation deck (.pptx and .pdf) with the slides skill. It writes personal study documents (a project primer, a per-person study guide, a minute-by-minute presentation script, a demo runbook and cheat sheet, and likely questions with answers). It runs the project when results are missing and runs one literature research round when the existing sources are not enough. On request it structures every deliverable around one storyline, from the big picture to the details. Use it whenever the user wants a report, paper, write-up, proposal, interim or status report, presentation, slides, or material to prepare for presenting or demoing a project, solo or team, even if they only say "raporu yaz", "sunumu hazırla" or "write the final report".
+description: Turns a finished project in the workspace into its academic deliverables, unattended after one round of questions. It writes an IEEE-format LaTeX report (proposal, interim/status or final) kept on Overleaf, with data figures by the scientific-figure-making skill. It builds the presentation deck (.pptx and .pdf) with the slides skill. It writes study documents (project primer, personal study guide, run of show and script, demo runbook and cheat sheet, likely questions). The talk can be live or a video; for a video the script becomes a reading text and the ai-video-presentation skill builds it from webcam recordings. It runs the project when results are missing, runs one research round when sources are thin, and can follow one storyline. Use it whenever the user wants a report, paper, write-up, proposal, interim or status report, presentation, slides, or material to prepare for presenting or demoing a project, solo or team, even if they only say "raporu yaz", "sunumu hazırla" or "write the final report".
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Project report and slide creation
@@ -12,7 +12,8 @@ One run takes a finished project and produces the deliverables the user asks for
 
 - **Reports**: IEEE two-column LaTeX projects, compiled locally and on Overleaf. A run can produce several kinds (proposal, interim or status, final, or whatever the course calls them).
 - **Presentation**: one shared deck, as `.pptx` and `.pdf`, grouped by presenter when it is a team.
-- **Study documents**: one general primer for the whole team, plus a personal document for each member who wants one. A personal document can hold their part of the project, their script, the demo runbook, the cheat sheet, and the likely questions.
+- **Study documents**: one general primer for the whole team, plus a personal document for each member who wants one. A personal document can hold their part of the project, their script, the demo runbook and the likely questions; a demo cheat sheet comes as a file of its own.
+- **The talk itself**: one run of show, the programme that the scripts are made from. The talk is given live, or as a video that the `ai-video-presentation` skill builds from the presenters' webcam recordings. Both use the same programme, deck and text (see "Live or video").
 
 The code is assumed to be complete. Results, figures and a literature review may or may not exist yet; the run produces what is missing.
 
@@ -27,12 +28,12 @@ Before anything else, read `settings.md`. It holds the research team's models an
    - whether there is a demo, and what running things would cost.
 
    The survey decides which questions are worth asking.
-2. **Ask once** (`references/intake.md`). Gather in one round everything only the user can give, such as names, Overleaf project and cookie, deliverables, scope, lengths and who presents what. Offer defaults. After this round the run is autonomous. Stop again only for a genuine blocker, such as a rejected cookie, a cost the user did not approve, or overwriting someone's Overleaf content.
+2. **Ask once** (`references/intake.md`). Gather in one round everything only the user can give, such as names, Overleaf project and cookie, deliverables, scope, lengths, who presents what, and whether the talk is given live or as a video. Offer defaults. After this round the run is autonomous. Stop again only for a genuine blocker, such as a rejected cookie, a cost the user did not approve, or overwriting someone's Overleaf content.
 3. **Understand the project and write the fact sheet** (`references/scope.md`).
    - Read the code itself; documentation tells you where to look, and the code tells you what is true.
    - Material already written for the report comes first: an earlier report, or a document prepared as the report's source. Reuse its text, tables, figures and numbers after checking them against the code, and change only the form.
    - Record every claim, number, name and contributor in `notes/facts.md`. Every deliverable is written from that sheet.
-   - Decide what each report kind covers and how the team's parts map onto sections, slides and study documents.
+   - Decide what each report kind covers and how the team's parts map onto sections, slides and study documents, and note that plan in `notes/plan.md`.
 4. **Make sure the evidence exists** (`references/evidence.md`).
    - Use the project's outputs where they are good enough.
    - Otherwise run the project, its experiments and its demo to produce results, figures and screenshots, and record how you produced them.
@@ -45,9 +46,12 @@ Before anything else, read `settings.md`. It holds the research team's models an
    - Fill the sections the user requires and design the rest.
    - Compile locally, push to Overleaf, compile there and read both logs.
 7. **Build the deck** (`references/slides.md`) with the `slides` skill. Work top-down and in simple academic language, from the report's own figures and numbers, re-rendering the figure scripts at slide size (`references/figures.md`).
-8. **Write the study documents** (`references/study-documents.md`) after the deck is final, because the scripts point at its slide numbers.
-   - Before writing a demo runbook, run the demo yourself, following the runbook step by step.
-9. **Check everything together, then deliver** (`references/quality-gates.md`).
+8. **Test the demo, write the run of show, then the study documents** (`references/run-of-show.md`, `references/study-documents.md`), after the deck is final, because both point at its slide numbers.
+   - First draft the steps of the demo and run them yourself, one by one. Correct the draft from what you saw, time every step and keep the screenshots.
+   - The run of show is one file with every part of the talk: who speaks, what is on screen, how long, and the text. The scripts are made from it, and it is the same for a live talk and for a video.
+   - The demo runbook in the study documents is written from the tested steps.
+9. **For a talk delivered as a video** (`references/video.md`): prepare the folder that is handed to the `ai-video-presentation` skill. When the presenters' recordings exist, invoke that skill to build the video. Without recordings this step ends there, and the summary of step 10 says what to record.
+10. **Check everything together, then deliver** (`references/quality-gates.md`).
    - Check compile logs, page fill, voice, and cross-document consistency.
    - Finish with a summary: the files, the Overleaf project, what you ran or generated, the research round status, and anything still open.
    - If `notes/intake.md` has no story-mode line yet, end the summary with one question: whether to restructure the deliverables around a storyline (see "Story mode").
@@ -82,6 +86,21 @@ fact sheet in step 3, before the first deliverable, so nothing is written twice.
 **While it is on.** Every later deliverable reads only `notes/story.md`. Reread `storyline.md` only to derive the story
 again after the facts change.
 
+## Live or video
+
+The talk is delivered in one of two ways. The user chooses at intake:
+
+- **Live.** The presenters give the talk themselves: in a room, on a call, or in a recording they make on their own.
+- **Video.** The presenters only read their text to a webcam. The `ai-video-presentation` skill builds the video from those recordings: the slides and the running demo on screen, the presenter's webcam with them (`references/video.md`). This skill prepares what that skill needs; it does not build the video itself.
+
+**Both deliveries share almost everything.** The run of show, the deck, the spoken text and every study document are the same. What depends on the delivery is one page at the end of each personal study document that has a script ("On the day" or "How to record") and, for a video, the folder `video/`. `references/study-documents.md` describes both.
+
+**The choice.** One line in `notes/intake.md`, `Presentation delivery: live` or `Presentation delivery: video`.
+- **Asked once.** At intake, whenever a deck or a script is among the deliverables. If a script is asked for later and the line is missing, ask then. The default is in `settings.md`.
+- **Switching.** The user can switch either way at any time by saying so ("videoya çevirelim", "we will present it live after all"). A switch changes the line and the delivery pages, and for a video prepares `video/`. It never rewrites the run of show, the deck or the script text. `references/study-documents.md` has the steps under the heading "A switch".
+
+**When `ai-video-presentation` is not installed**, the documents are still complete. The survey shows whether it is there. Say so when offering the choice and in the summary, and do not put a video together by other means (`references/video.md`).
+
 ## Rules that hold in every run
 
 **The deliverables speak in the authors' voice.**
@@ -98,6 +117,7 @@ again after the facts change.
 - Naming system components, linking the repository and adding a short reproducibility note are normal academic content.
 - This rule matters more than any other, because a single such sentence makes the whole report look machine-made.
 - Study documents are the exception. They are private preparation material and should point at files, commands and code freely.
+- What is spoken is not part of that exception. The `say` text of the run of show follows the rules of the deck, and so does a video made from it (`references/run-of-show.md`).
 
 **The LaTeX format is fixed; nothing else is.**
 - Fixed: the class, the package list, the bibliography style, the author block layout and the red header link style in `assets/ieee-report/main.tex`. The user wrote and tested them by hand, so reproduce them exactly.
@@ -153,12 +173,13 @@ Unless the user names another place, everything goes under `deliverables/` at th
 
 ```text
 deliverables/
-├── notes/           intake.md, facts.md, plan.md, evidence.md, figures.md, story.md (working notes, not handed in)
+├── notes/           intake.md, facts.md, plan.md, evidence.md, figures.md, story.md, run-of-show.json (working notes, not handed in)
 ├── research/        the research round's folder, if one ran (README.md, references.bib, literature.md, ...)
 ├── evidence/        results, figures and screenshots this run generated, with the scripts that made them
 ├── report-<kind>/   one LaTeX project per report, mirrored on Overleaf (main.tex, sections/, figures/, tables/, code/)
 ├── slides/          deck source and build files
 ├── study/           study document sources
+├── video/           for a talk delivered as a video: video.json and raw/ (the recordings); the video skill adds work/ and out/ (the video)
 └── final files      e.g. final-report.pdf, presentation.pptx, presentation.pdf, general-study-document.pdf,
                      <name>-study-document.pdf, <name>-demo-cheat-sheet.pdf (names from settings.md or the user)
 ```

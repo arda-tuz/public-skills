@@ -53,11 +53,14 @@ Run all of them on the final versions. Fix what they find, and run them again af
   Read every hit in context; a system or a subject under study may legitimately carry these names.
 - **Read the abstract, introduction and conclusion once more.** Read them as a reviewer would, and make sure
   nothing in them sounds assembled.
-- **Study documents are exempt.**
+- **Study documents are exempt, the spoken text is not.** Run both searches on the `say` text of
+  `notes/run-of-show.json` too, with the words put into the spoken language when that is not English. It is
+  said to the audience, and in a video it is the sound of a handed-in file.
 
 ## 4. The work is presented with confidence
 
-Run these on the report sources and the deck, speaker notes included. Study documents are exempt.
+Run these on the report sources, the deck with its speaker notes, and the `say` text of the run of show. Study
+documents are otherwise exempt.
 
 - **No weakness sections.** No heading, paragraph title or slide title may match:
 
@@ -82,11 +85,20 @@ Run these on the report sources and the deck, speaker notes included. Study docu
 
 ## 5. Everything agrees
 
-- **Numbers.** Every number in the deck and study documents appears in the fact sheet and in the report, with the
-  same value and the same rounding.
+- **Numbers.** Every number in the deck and study documents appears in the fact sheet and, when there is a
+  report, in the report, with the same value and the same rounding. The planned times of the talk are the one
+  exception: their source is the run of show.
 - **Names and claims.** Component names and terminology are identical everywhere. Interim and final reports differ
   only in scope.
-- **Scripts and the deck.** The study scripts' slide numbers and titles match the final deck.
+- **Run of show, scripts and the deck.** The checks at the end of `run-of-show.md` pass: every part points at
+  the right page of the final deck, the planned times fit the limit, and each script is the `say` text of its
+  parts, word for word.
+- **Delivery.** Each personal document that has a script ends with the delivery page that matches the line in
+  `notes/intake.md`.
+  - For a video, `video/video.json` carries the same members, sections and parts as the run of show.
+  - After a switch of delivery, the run of show and the deck are the same files as before: compare their
+    checksums with the ones taken as the first step of the switch. The script text is then covered by the check
+    above, since it is the `say` text word for word.
 - **Runbook and cheat sheet.** The demo runbook and cheat sheet match what the demo test actually did.
 - **Story mode, when on.** Every deliverable states the spine of `notes/story.md` in the same order and with the same
   numbers: in the abstract and the conclusion, on the first and last content slides, and in the study documents.
@@ -101,6 +113,7 @@ Run these on the report sources and the deck, speaker notes included. Study docu
   - each file and its purpose;
   - the Overleaf project, and any setting the user must change by hand, such as the main document;
   - what was run or generated, with its cost if any;
+  - how the talk is delivered, and for a video what `video.md` asks the summary to say;
   - whether the research round ran, and how many sources it kept;
   - anything left open, or anything a requirement asked for that the project does not support, including a course
     document's AI-use disclosure requirement, which stays out of the deliverable unless the user asks for it.

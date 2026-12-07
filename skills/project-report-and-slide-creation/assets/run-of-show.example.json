@@ -1,0 +1,47 @@
+{
+  "title": "Queue Simulator",
+  "language": "en",
+  "deck": "presentation.pdf",
+  "limit": 110,
+  "members": [
+    {"id": "deniz", "name": "Deniz Kaya"},
+    {"id": "robin", "name": "Robin Aydin"}
+  ],
+  "sections": [
+    {"key": "A", "title": "Problem and model"},
+    {"key": "B", "title": "Live run"},
+    {"key": "C", "title": "Results"}
+  ],
+  "parts": [
+    {
+      "id": "A1", "who": "deniz", "section": "A", "slide": 1, "seconds": 12,
+      "say": "Hello, we are Deniz Kaya and Robin Aydin. Our project is a queue simulator: it predicts how long customers wait at a service desk.",
+      "show": "Title slide."
+    },
+    {
+      "id": "A2", "who": "deniz", "section": "A", "slide": 2, "seconds": 17,
+      "say": "A desk is modelled in three stages. Arrivals are parsed from the log, matched to a server, and ranked by waiting time. The matcher is the part we designed ourselves, and Robin shows it running.",
+      "show": "The three stages left to right, then the matcher box."
+    },
+    {
+      "id": "B1", "who": "robin", "section": "B", "demo": true, "seconds": 25,
+      "say": "I upload yesterday's arrivals as a file and start the run. While it works, the status column shows each stage as it finishes.",
+      "show": "Upload page: choose the sample file, press Run all, then the status column."
+    },
+    {
+      "id": "B2", "who": "robin", "section": "B", "demo": true, "seconds": 20,
+      "say": "The run is finished. The new row shows the predicted waiting time, and further down the details list every customer with the server they were matched to.",
+      "show": "The new row, then scroll to Details."
+    },
+    {
+      "id": "C1", "who": "deniz", "section": "C", "slide": 3, "seconds": 14,
+      "say": "On thirty days of recorded arrivals the simulator predicts the mean waiting time within four percent. The table shows every day; the two days that stand out are public holidays.",
+      "show": "The error column, then the two holiday rows."
+    },
+    {
+      "id": "C2", "who": "robin", "section": "C", "slide": 4, "seconds": 10,
+      "say": "To sum up: one model, three stages, and a prediction within four percent on a month of real data. Thank you.",
+      "show": "The summary line."
+    }
+  ]
+}

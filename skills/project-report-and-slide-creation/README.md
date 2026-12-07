@@ -5,7 +5,9 @@ Turns a finished project into its academic deliverables: an IEEE-format report k
 - **Report.** A two-column IEEE LaTeX project, split into section and table files, compiled locally and on Overleaf with both logs checked. The LaTeX format is fixed and comes from a tested template; the title, sections, length and figures follow your requirements. It supports a proposal, an interim or status report, a final report, or whatever your course calls them.
 - **Figures.** Each visual gets the form a strong paper would give it: a table for exact numbers, a data figure when the shape of the data is the argument, a vector diagram for architecture and flow. Data figures are drawn with the [`scientific-figure-making`](https://github.com/ChenLiu-1996/figures4papers) skill where it helps, never by quota. The plugin installs that skill with this one and tracks its upstream repository, so its updates take effect here without a new release of this skill; each run loads the installed version fresh and records its revision. Where its house style and the paper disagree, the paper decides size and type (figures drawn at 3.5 in or 7.16 in with 7-8 pt text, checked with `pdfinfo` and `pdffonts`); the palette, its meanings and the layout patterns come from the sub-skill.
 - **Deck.** A `.pptx` and `.pdf` built with the `slides` skill (or Anthropic's `pptx` skill when `slides` is missing), top-down and in plain academic language, using the report's own figures and numbers. Team decks are grouped by presenter.
-- **Study documents.** A general primer for the team and a personal document per member, with their part of the project, a minute-by-minute script keyed to the final slide numbers, a demo runbook tested step by step, a printable cheat sheet, and likely questions with answers.
+- **Study documents.** A general primer for the team and a personal document per member, with their part of the project, a script made from the run of show and keyed to the final slide numbers, a demo runbook tested step by step, a printable cheat sheet, and likely questions with answers.
+- **One run of show.** The programme of the talk is one file: every part with its presenter, its slide or the demo, its planned time and the text that is said. The scripts are made from it, and the text is counted against the time limit with a real speaking pace, so the talk fits before anyone rehearses.
+- **Live or video.** It asks how the talk is delivered. Live: you present it yourselves. Video: each presenter only reads their own parts to a webcam, and the separate `ai-video-presentation` skill builds the video from those recordings, with the slides and the running demo on screen. Both use the same run of show, the same deck and the same text. Only the last page of each personal document differs ("On the day" or "How to record"), so you can switch either way at any time, without new documents.
 - **Real numbers only.** The code is read and checked before anything is written, a document that disagrees with the results loses, and every number traces to a result file, a log or a run. Missing results come from running the project. Runs that cost money or use your credentials need your approval first, and files the run rewrites are saved aside and restored.
 - **One research round at most.** When the project's own literature is not enough, one workflow searches the web with a reviewer behind each searcher and a collector that writes one folder with BibTeX. When the sources are enough, it is skipped.
 - **Written in the authors' voice.** The report and the deck never mention how they were produced. They carry no AI-use statement unless you explicitly ask for one, so if your course or venue requires one, ask for it.
@@ -15,7 +17,7 @@ Turns a finished project into its academic deliverables: an IEEE-format report k
 
 ## Language
 
-Any deliverable can be in any language you ask for. Without an instruction, the report and the deck are in English, and the study documents are in Turkish with the English term in parentheses after each technical term. These defaults, the research team's models and the file names live in plain words in `settings.md`, so edit that file to change them.
+Any deliverable can be in any language you ask for. Without an instruction, the report and the deck are in English, and the study documents are in Turkish with the English term in parentheses after each technical term. The talk is spoken in the language of the study documents, and its script is written in that language. These defaults, the research team's models and the file names live in plain words in `settings.md`, so edit that file to change them.
 
 ## Requirements
 
@@ -26,13 +28,14 @@ Any deliverable can be in any language you ask for. Without an instruction, the 
 - For the deck, the `slides` skill if you have it. It does not come with Claude Code; without it the deck is built with Anthropic's `pptx` skill, when your Claude account offers it, or with PptxGenJS directly. LibreOffice exports the PDF.
 - Chrome or Chromium, optional, for converting SVG diagrams and rendering study documents.
 - For data figures: Python with matplotlib, and the `scientific-figure-making` skill from [ChenLiu-1996/figures4papers](https://github.com/ChenLiu-1996/figures4papers). The plugin installs it for you (see "Install"). Without it, data figures are drawn in a consistent style of the skill's own. It is third-party work under its own license, CC BY-NC 4.0, and is fetched from its repository, not copied into this one.
+- For a talk delivered as a video: the `ai-video-presentation` skill. It is a separate skill and is not in this repository. Without it you still get the run of show, the reading scripts, the recording instructions and the prepared `video/` folder, and the summary says that the video step waits.
 - Whatever your own project needs to run.
 
 The research round uses Claude Code's Workflow tool. The Overleaf cookie stays in the report folder's git-ignored `.olauth` and is never printed.
 
 ## Status
 
-The report path has been used end to end on a real project, from the questions to the Overleaf compile, and once more with the figure policy and `scientific-figure-making`. The deck, the study documents and the research workflow have not been run on a real project yet. The plugin install, with `scientific-figure-making` arriving as a dependency and moving to a new upstream commit on update, was tested in a clean Claude Code home.
+The report path has been used end to end on a real project, from the questions to the Overleaf compile, and once more with the figure policy and `scientific-figure-making`. The deck, the study documents and the research workflow have not been run on a real project yet. The plugin install, with `scientific-figure-making` arriving as a dependency and moving to a new upstream commit on update, was tested in a clean Claude Code home. The run of show and the choice between live and video were tried on a small example project: a first run for a video, then a switch to live, which changed only the delivery page and left the run of show, the deck and the script text byte for byte the same. The run of show loads in `ai-video-presentation` as it stands. No video has been built through this hand-over on a real project yet.
 
 ## Install
 
@@ -54,7 +57,7 @@ Open the agent in the project's folder and say what you need:
 /project-report-and-slide-creation:project-report-and-slide-creation Write the final report (8-10 pages) covering objectives, approach, outcomes and lessons learned.
 ```
 
-As a plugin it is called `/project-report-and-slide-creation:project-report-and-slide-creation`; Claude Code also picks it up on its own when you ask for a report or a deck. The agent surveys the project first and asks only what it cannot find out: names, the Overleaf project, scope, and who presents what. Results land in `deliverables/` at the project root. On a later run it reads its earlier notes, so a final report stays consistent with the interim one.
+As a plugin it is called `/project-report-and-slide-creation:project-report-and-slide-creation`; Claude Code also picks it up on its own when you ask for a report or a deck. The agent surveys the project first and asks only what it cannot find out: names, the Overleaf project, scope, who presents what, and whether the talk is given live or as a video. Results land in `deliverables/` at the project root. On a later run it reads its earlier notes, so a final report stays consistent with the interim one.
 
 ## License
 
