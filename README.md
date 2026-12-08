@@ -8,7 +8,7 @@ Agent skills I build and want to share with other people. Instead of a separate 
 |---|---|---|
 | [`create-uml-seq-diagram`](skills/create-uml-seq-diagram) | Exam-ready UML class and sequence diagrams | Any agent with Python 3.10+ |
 | [`timed-commit-automation`](skills/timed-commit-automation) | Gradual, scheduled migration of a project between GitHub repositories | Claude Code only |
-| [`study-buddy`](skills/study-buddy) | Study partner for a course and its exams, with a self-updating study folder | Any agent with Python 3.8+ |
+| [`study-buddy`](skills/study-buddy) | Study partner for a course and its exams, with a self-updating study folder and study documents built around the exam | Any agent with Python 3.9+ |
 | [`web-course-complete`](skills/web-course-complete) | Web course completion with browser use, computer use and local practice | Any agent with browser and computer-use tools |
 | [`project-report-and-slide-creation`](skills/project-report-and-slide-creation) | IEEE report on Overleaf, presentation deck and study documents from a finished project | Claude Code only, best as a plugin |
 | [`ai-video-presentation`](skills/ai-video-presentation) | Presentation video from webcam recordings, slides and a live demo, solo or group | Any agent with ffmpeg, Node.js, Python 3 and Chrome |
@@ -23,7 +23,7 @@ Moves a finished project from one GitHub repository to another as a calendar of 
 
 ### study-buddy
 
-Turns a folder of course material (slides, notes, books, past exams) into a study system that keeps itself up to date. It writes an `AGENTS.md` and a `kb/` folder of Markdown files that hold the course settings, a map of every file, your preferences, an analysis of past questions and your progress, so any later session picks up where the last one stopped. It explains topics from the big picture down, cites the page behind every claim, and builds practice exams, annotated slides and tablet-ready PDFs aimed at what is likely to be asked. Its defaults and file templates are in Turkish. [More](skills/study-buddy/README.md).
+Turns a folder of course material (slides, notes, books, past exams) into a study system that keeps itself up to date. It writes an `AGENTS.md` and a `kb/` folder of Markdown files that hold the course settings, a map of every file, your preferences, an analysis of past questions and your progress, so any later session picks up where the last one stopped. It explains topics from the big picture down and cites the page behind every answer. Its study documents read as one lesson built around what the exam asks, with every past question type solved and practice to try, and they pass checks of their numbers and layout before you see them. It also builds practice exams, annotated slides and tablet-ready PDFs. Its defaults and file templates are in Turkish. [More](skills/study-buddy/README.md).
 
 ### web-course-complete
 

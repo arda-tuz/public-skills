@@ -1,0 +1,80 @@
+% ÖRNEK BÖLÜM: yalnız sayfa kalıbını gösterir. Kendi bölümlerini bu kalıpla baştan yaz; sonra bu dosyayı, main.tex içindeki
+% \input satırını ve 00-giris.tex içindeki içindekiler satırını sil. İçindeki metni, sayıları ya da şekli kendi kitabına
+% uyarlama (ders senin kaynaklarından çıkar, şablondan değil).
+\bolum{b1}{Bölüm 1}{Ortalama hız}{3}{her sınavda 1 soru}{Toplam yolu toplam süreye böl; hızların ortalamasını alma.}
+
+\ikisutun{%
+\begin{buyukresim}
+Bir araç yolun bir parçasını hızlı, bir parçasını yavaş gider. Yolculuğun tamamını tek bir hızla anlatmak istersek \terim{ortalama hız} \en{average speed} kullanırız: araç bütün yolu bu sabit hızla gitseydi aynı sürede varırdı.
+
+\smallskip
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+  \draw[teal,line width=2.4pt] (0,0) -- (3.8,0) node[midway,above=3pt] {120 km · 2 saat};
+  \draw[exam,line width=2.4pt] (3.8,0) -- (7.6,0) node[midway,above=3pt] {120 km · 3 saat};
+  \foreach \x/\l in {0/A,3.8/B,7.6/C} \draw[soft] (\x,0.12) -- (\x,-0.12) node[below] {\l};
+\end{tikzpicture}
+
+Yavaş gidilen parça daha uzun sürer; ortalama hız bu yüzden yavaş hıza daha yakın çıkar.
+\end{buyukresim}
+
+\begin{recete}{ortalama hız}
+\begin{enumerate}
+  \item Her parçanın yolunu ve süresini yaz.
+  \item Yolları topla.
+  \item Süreleri topla.
+  \item Toplam yolu toplam süreye böl.
+\end{enumerate}
+\end{recete}}{%
+\begin{formulk}{ortalama hız \ezber}
+\[ v_{\text{ort}} = \frac{\text{toplam yol}}{\text{toplam süre}} \]
+Birim, yolun ve sürenin birimiyle yazılır: km ve saat verildiyse km/sa.
+\end{formulk}
+
+\begin{sinav}
+Bir yolculuk iki ya da üç parça halinde verilir: her parçanın yolu ve süresi. \cikti{her sınavda} İstenen tek bir sayıdır.
+\end{sinav}}
+
+\begin{ornekg}{iki parçalı yolculuk}
+Bir araç A'dan B'ye 120 km yolu 2 saatte, B'den C'ye 120 km yolu 3 saatte gidiyor. Yolculuğun tamamındaki ortalama hızı bul.
+\begin{multicols}{2}
+\oadim{1}{Tabloyu kur}
+\begin{tabular}{lcc}
+\toprule
+Parça & Yol (km) & Süre (saat) \\ \midrule
+A'dan B'ye & 120 & 2 \\
+B'den C'ye & 120 & 3 \\ \midrule
+Toplam & 240 & 5 \\ \bottomrule
+\end{tabular}
+\columnbreak
+\oadim{2}{Böl}
+\[ v_{\text{ort}} = \frac{240}{5} = 48 \text{ km/sa} \]
+\oadim{3}{Sonucu yaz}
+\sonucT{Ortalama hız saatte 48 km'dir.}
+
+Parçaların hızları saatte 60 ve 40 km'dir. Düz ortalamaları 50 eder, ama araç yavaş parçada daha uzun kaldığı için sonuç 48'dir.
+\end{multicols}
+\end{ornekg}
+
+\begin{yanyana}
+\begin{dene}
+Araç B'den C'ye 3 saat yerine 4 saatte gitseydi ortalama hız kaç olurdu? (Cevap: saatte 40 km)
+\end{dene}
+\begin{tuzak}
+Hızların düz ortalamasını almak: $(60+40)/2 = 50$ yanlıştır. Bölünen her zaman toplam yol, bölen toplam süredir.
+\end{tuzak}
+\end{yanyana}
+
+\clearpage
+\altbaslik{Çıkmış sorular}
+\soru{S1}{gidiş ve dönüş}{2025 Vizesi · S2}{10 puan}{%
+Bir bisikletli 30 km'lik yolu giderken 2 saatte, dönerken 3 saatte tamamlıyor. Gidiş dönüşün tamamındaki ortalama hızını bulun.}
+\calismaalani
+
+\begin{cozum}{S1}{gidiş ve dönüş}
+\adim{1. Yolları topla.} Gidiş 30 km, dönüş 30 km: $30 + 30 = 60$ km.
+\adim{2. Süreleri topla.} $2 + 3 = 5$ saat.
+\adim{3. Böl.} $v_{\text{ort}} = 60 / 5 = 12$ km/sa.
+\par\medskip\sonucT{Ortalama hız saatte 12 km'dir.}
+\dikkat{Gidiş hızı saatte 15, dönüş hızı saatte 10 km'dir; $(15+10)/2 = 12{,}5$ yanlıştır, çünkü dönüş daha uzun sürmüştür.}
+\puanla{toplam yol, toplam süre, bölme ve birimli sonuç cümlesi.}
+\end{cozum}

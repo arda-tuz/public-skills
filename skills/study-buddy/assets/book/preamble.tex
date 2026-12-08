@@ -1,0 +1,195 @@
+% Çalışma kitabı şablonu (XeLaTeX, yatay A4, tablette okunup üstüne yazılır).
+% Derse göre değişecek her şey bu ilk blokta; kutu adları ve kullanım: YAZIM-KURALLARI.md.
+\newcommand{\kitapadi}{<DERS KODU> · Çalışma Kitabı}
+\newcommand{\sinavadi}{<Sınav adı ve tarihi>}          % kapakta, başlığın altında
+% Alt bilgideki hızlı bağlantılar; kitap büyüdükçe ekle: \quad·\quad\hyperref[sec:formul]{Formüller}
+\newcommand{\altbaglantilar}{\hyperlink{toc}{İçindekiler}}
+
+\documentclass[12pt]{article}
+\usepackage[a4paper,landscape,left=13mm,right=13mm,top=19mm,bottom=14mm,headsep=5.5mm,headheight=8mm,footskip=8mm]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{fontspec}
+\usepackage[math-style=ISO,bold-style=ISO]{unicode-math}
+% NoCommon: "fi" bitişik harfi Türkçede i'nin noktasını yutar ("fı" gibi okunur) ve PDF metninde aramayı bozar
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures={TeX,NoCommon}]
+\IfFontExistsTF{Lato}{\setsansfont{Lato}[Ligatures={TeX,NoCommon},Scale=MatchLowercase]}
+  {\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures={TeX,NoCommon},Scale=MatchLowercase]}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,patterns.meta,decorations.pathreplacing,shapes.geometric,shapes.misc,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{statistics,fillbetween}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx,colortbl,multirow}
+\usepackage{xltabular}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{cancel}
+\usepackage[normalem]{ulem}
+\usepackage{pifont}
+\usepackage[bookmarksnumbered=false,bookmarksopen=true,bookmarksopenlevel=1,pdfusetitle,colorlinks=true]{hyperref}
+\usepackage{bookmark}
+
+% ---------- renkler ----------
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{navy}{HTML}{1B3A5C}  \definecolor{navyL}{HTML}{E8EEF5}
+\definecolor{teal}{HTML}{0F766E}  \definecolor{tealL}{HTML}{E3F4F1}
+\definecolor{exam}{HTML}{C2410C}  \definecolor{examL}{HTML}{FDEEE4}
+\definecolor{trap}{HTML}{B91C1C}  \definecolor{trapL}{HTML}{FCE9E9}
+\definecolor{sol}{HTML}{15803D}   \definecolor{solL}{HTML}{E9F6EC}
+\definecolor{form}{HTML}{6D28D9}  \definecolor{formL}{HTML}{F1EAFC}
+\definecolor{memo}{HTML}{A16207}  \definecolor{memoL}{HTML}{FBF3D9}
+\definecolor{soft}{HTML}{6B7280}  \definecolor{softL}{HTML}{F3F4F6}
+\definecolor{grid}{HTML}{C9D1DB}
+\color{ink}
+\hypersetup{linkcolor=navy,urlcolor=navy,pdfauthor={study-buddy},pdftitle={\kitapadi}}
+
+% ---------- genel yazı düzeni ----------
+\raggedright
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\columnsep}{9mm}
+\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{grid}}
+\setlength{\multicolsep}{4pt}
+\raggedcolumns
+\linespread{1.06}
+\hfuzz=0.5pt \vfuzz=1pt % gözle görülmeyen taşmalar "overfull" sayılmasın; build.sh kalanların hepsini hata sayar
+\setlist{leftmargin=1.35em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textcolor{navy}{\sffamily\bfseries\arabic*.}}
+\allowdisplaybreaks
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\extrarowheight}{2pt} % kesirli tablo satırları birbirine değmesin
+\tcbset{enhanced,boxsep=0pt,left=7pt,right=7pt,top=6pt,bottom=6pt,arc=2.2pt,boxrule=0pt,
+        before skip=8pt,after skip=8pt,fonttitle=\sffamily\bfseries\small,
+        before upper={\setlength{\parskip}{4pt}\raggedright}}
+% needspace'in özgün hali başlıktan önce "ödül + esneme" koyar; çok sütunlu, kutulu sayfalarda bu, yarım boş sütunlar üretir.
+% Burada başlık yalnız altına istenen yer gerçekten kalmıyorsa sonraki sütuna geçer.
+\renewcommand{\needspace}[1]{\par\begingroup\dimen0=#1\relax\penalty0\vskip\dimen0\penalty9999\vskip-\dimen0\vskip 0pt\endgroup}
+
+% ---------- metin içi işaretler ----------
+\newcommand{\en}[1]{\textit{\color{soft}(#1)}}          % terimin İngilizcesi, ilk geçtiği yerde
+\newcommand{\terim}[1]{\textbf{\color{navy}#1}}
+\newcommand{\vurgu}[1]{\textbf{\color{exam}#1}}
+\newcommand{\sonuc}[1]{\tcbox[on line,colback=memoL,colframe=memo,boxrule=0.6pt,arc=1.5pt,left=3pt,right=3pt,top=2.5pt,bottom=2.5pt,boxsep=0pt]{$\displaystyle #1$}}
+\newcommand{\sonucT}[1]{\tcbox[on line,colback=memoL,colframe=memo,boxrule=0.6pt,arc=1.5pt,left=3pt,right=3pt,top=2.5pt,bottom=2.5pt,boxsep=0pt]{#1}}
+% satıra sığmayan sonuç cümlesi: kendi paragrafında, satır kırar (\sonuc ve \sonucT tek satırdır, kırılmaz)
+\newcommand{\sonucP}[1]{\par\smallskip\begin{tcolorbox}[colback=memoL,colframe=memo,boxrule=0.6pt,arc=1.5pt,left=4pt,right=4pt,top=3pt,bottom=3pt,boxsep=0pt,before skip=2pt,after skip=4pt]\raggedright #1\end{tcolorbox}}
+\newcommand{\etiket}[2]{\tcbox[on line,colback=#1,colframe=#1,arc=6pt,left=5pt,right=5pt,top=1.6pt,bottom=1.6pt,boxsep=0pt]{\sffamily\bfseries\scriptsize\color{white}#2}}
+\newcommand{\kagitta}{\etiket{form}{KAĞITTA VERİLİR}}   % sınavda verilen formül kağıdında var
+\newcommand{\ezber}{\etiket{trap}{EZBERLE}}              % kağıtta yok
+\newcommand{\turet}{\etiket{teal}{TÜRET}}
+\newcommand{\cikti}[1]{\etiket{exam}{#1}}                % ne sıklıkla soruldu: \cikti{5 sınavın 4'ü}
+\newcommand{\daire}[1]{\tikz[baseline=(c.base)]\node[draw=navy,circle,inner sep=1pt,font=\sffamily\scriptsize\bfseries,text=navy] (c) {#1};}
+\newcommand{\dd}{\,\mathrm{d}}
+
+% ---------- üst / alt bilgi ----------
+\newcommand{\bolumadi}{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{soft}\bolumadi}
+\fancyhead[R]{\sffamily\footnotesize\color{soft}\kitapadi}
+\fancyfoot[L]{\sffamily\footnotesize\color{soft}\altbaglantilar}
+\fancyfoot[R]{\sffamily\footnotesize\color{soft}\thepage}
+
+% ---------- başlıklar ----------
+% \bolum{etiket}{numara metni}{başlık}{öncelik 1-3}{sınavdaki payı}{tek cümle öz}
+% \bolumsade{etiket}{üst satır}{başlık}{tek cümle öz}: öncelik ve sınav payı taşımayan bölüm (deneme sınavı, son bakış, formüller)
+% Üst satır yazıldığı gibi basılır; büyük harf isteniyorsa büyük yaz (\MakeUppercase Türkçe i'yi İ yapmaz).
+\newcommand{\bolumkutu}[5]{% etiket, üst bilgi ve yer imi adı, üst satır, başlık, öz
+  \clearpage\phantomsection\label{#1}%
+  \renewcommand{\bolumadi}{#2}%
+  \pdfbookmark[1]{#2}{#1}%
+  \begin{tcolorbox}[colback=navy,colframe=navy,arc=3pt,left=12pt,right=12pt,top=9pt,bottom=9pt,after skip=9pt]
+    {\sffamily\color{white}{\small #3}\par\vspace{3pt}{\LARGE\bfseries #4}\par\vspace{4pt}{\normalsize #5}}
+  \end{tcolorbox}}
+\newcommand{\bolum}[6]{\bolumkutu{#1}{#2 · #3}{\textbf{#2}\hfill Öncelik: {\color{memoL}\ifcase#4\or\ding{72}\or\ding{72}\ding{72}\or\ding{72}\ding{72}\ding{72}\fi}\quad Sınavdaki payı: \textbf{#5}}{#3}{#6}}
+\newcommand{\bolumsade}[4]{\bolumkutu{#1}{#3}{\textbf{#2}}{#3}{#4}}
+\newcommand{\altbaslik}[1]{\needspace{4\baselineskip}\vspace{5pt}{\sffamily\bfseries\large\color{navy}#1}\par\nointerlineskip\vspace{3pt}{\color{navy}\rule{\linewidth}{0.9pt}}\par\nointerlineskip\vspace{4pt}}
+\newcommand{\minibaslik}[1]{\needspace{3\baselineskip}\vspace{3pt}{\sffamily\bfseries\color{teal}#1}\par\vspace{-1pt}}
+\newcommand{\konu}[2]{\phantomsection\label{#1}\pdfbookmark[2]{#2}{#1}\altbaslik{#2}} % \konu{etiket}{3.1 Başlık}
+
+% ---------- kutular ----------
+\newtcolorbox{kutu}[3]{colback=#2,colframe=#1,boxrule=0pt,leftrule=3.2pt,arc=1.5pt,
+  title={#3},coltitle=#1,colbacktitle=#2,attach boxed title to top left={xshift=0pt,yshift=0pt},
+  boxed title style={boxrule=0pt,colframe=#2,colback=#2,left=7pt,top=5pt,bottom=1pt,arc=0pt},top=6pt}
+\newenvironment{buyukresim}{\begin{kutu}{navy}{navyL}{BÜYÜK RESİM}}{\end{kutu}}
+\newenvironment{tanim}[1]{\begin{kutu}{teal}{tealL}{TANIM · #1}}{\end{kutu}}
+\newenvironment{formulk}[1]{\begin{kutu}{form}{formL}{FORMÜL · #1}}{\end{kutu}}
+\newenvironment{recete}[1]{\begin{kutu}{navy}{navyL}{REÇETE · #1}}{\end{kutu}}
+\newenvironment{sinav}{\begin{kutu}{exam}{examL}{SINAVDA NASIL GELİR}}{\end{kutu}}
+\newenvironment{beklenen}{\begin{kutu}{soft}{softL}{SINAVDA BEKLENEN}}{\end{kutu}}
+\newenvironment{kagit}{\begin{kutu}{sol}{solL}{KAĞIDA BÖYLE YAZILIR}}{\end{kutu}}
+\newenvironment{tuzak}{\begin{kutu}{trap}{trapL}{TUZAK}}{\end{kutu}}
+\newenvironment{ezberk}{\begin{kutu}{memo}{memoL}{BİREBİR EZBERLE}}{\end{kutu}}
+\newenvironment{sezgi}{\begin{kutu}{teal}{tealL}{SEZGİ}}{\end{kutu}}
+\newenvironment{dene}{\begin{kutu}{exam}{examL}{KENDİNİ DENE · önce çöz, sonra oku}}{\end{kutu}}
+\newenvironment{mini}[1]{\begin{kutu}{teal}{tealL}{#1}}{\end{kutu}}
+% Tam genişlikte, bölünmeyen örnek: \begin{ornekg}{başlık} soru metni \begin{multicols}{2} \oadim{1}{..} .. \end{multicols} \end{ornekg}
+% Çok sütunlu akışın (dış multicols) içine konmaz.
+\newtcolorbox{ornekg}[1]{enhanced,colback=white,colframe=teal,boxrule=0pt,leftrule=3.2pt,arc=1.5pt,
+  title={ÖRNEK · #1},coltitle=teal,colbacktitle=tealL,attach boxed title to top left={xshift=0pt,yshift=0pt},
+  boxed title style={boxrule=0pt,colframe=tealL,colback=tealL,left=7pt,top=5pt,bottom=1pt,arc=0pt},top=6pt,
+  borderline west={3.2pt}{0pt}{teal},borderline south={0.4pt}{0pt}{tealL},bottom=5pt,before skip=7pt,after skip=7pt,
+  before upper={\setlength{\parskip}{3pt}\raggedright\setlength{\multicolsep}{1pt}\abovedisplayskip=3pt plus 1pt\belowdisplayskip=3pt plus 1pt\abovedisplayshortskip=1pt\belowdisplayshortskip=2pt}}
+\newcommand{\oadim}[2]{\par\penalty-50\vspace{3pt}{\sffamily\bfseries\color{teal}\daire{#1}\enspace #2}\par\nopagebreak\vspace{1pt}} % \oadim{1}{Tabloyu oku}
+% İki sütun, içerik elle bölünür ve yerinde kalır: \ikisutun{sol sütun}{sağ sütun}. Bir sayfaya sığan iki sütunlu her düzen
+% için bu kullanılır; multicols kutuları kendi dengesine göre sütundan sütuna, sayfadan sayfaya taşır.
+\newcommand{\ikisutun}[2]{\par\noindent
+  \begin{minipage}[t]{0.488\linewidth}\vspace{0pt}#1\end{minipage}\hfill
+  \begin{minipage}[t]{0.488\linewidth}\vspace{0pt}#2\end{minipage}\par}
+% Yan yana kutular (aralarında boş satır olmasın): \begin{yanyana}\begin{tuzak}..\end{tuzak}\begin{beklenen}..\end{beklenen}\end{yanyana}
+\newenvironment{yanyana}{\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=4mm,raster before skip=6pt,raster after skip=6pt]}{\end{tcbraster}}
+\newenvironment{yanyanauc}{\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=3mm,raster before skip=6pt,raster after skip=6pt]}{\end{tcbraster}}
+
+% ---------- soru / çözüm sayfaları ----------
+\newcounter{ornek}
+% \soru{id}{kısa başlık}{hangi sınav}{puan}{soru metni}  ardından \calismaalani, yeni sayfada \begin{cozum}{id}{kısa başlık}
+\newcommand{\soru}[5]{%
+  \refstepcounter{ornek}%
+  \begin{tcolorbox}[colback=white,colframe=exam,boxrule=0.9pt,arc=2.5pt,left=10pt,right=10pt,top=7pt,bottom=8pt,
+     title={\textbf{SORU \theornek}\quad#2\hfill{\normalfont\footnotesize #3\ifx\relax#4\relax\else\quad·\quad\textbf{#4}\fi}},
+     coltitle=white,colbacktitle=exam,toptitle=4pt,bottomtitle=4pt,after skip=6pt]
+  \phantomsection\label{q:#1}#5\par\vspace{2pt}
+  {\sffamily\footnotesize\color{exam}\hfill Önce kendin çöz, sonra bak: \hyperref[s:#1]{çözüm s.\,\pageref*{s:#1}} \ding{220}}
+  \end{tcolorbox}}
+% sayfanın kalanını noktalı çalışma alanıyla doldurur ve sayfayı kapatır; 4 cm'den az yer kaldıysa alan çizmez, yalnız sayfayı kapatır
+\newcommand{\calismaalani}{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<4cm \clearpage\else
+  \begin{tcolorbox}[height fill,colback=white,colframe=grid,boxrule=0.5pt,arc=2.5pt,before skip=4pt,after skip=0pt,
+    underlay={\begin{tcbclipinterior}\fill[pattern={Dots[distance=5.5mm,radius=0.55pt]},pattern color=grid] (interior.south west) rectangle (interior.north east);\end{tcbclipinterior}}]
+    {\sffamily\scriptsize\color{soft}ÇALIŞMA ALANI}
+  \end{tcolorbox}\clearpage\fi}
+\newenvironment{cozum}[2]{%
+  \begin{tcolorbox}[breakable,colback=solL,colframe=sol,boxrule=0pt,leftrule=3.2pt,arc=1.5pt,left=10pt,right=10pt,top=6pt,bottom=10pt,
+     title={\textbf{ÇÖZÜM \ref*{q:#1}}\quad#2\hfill{\normalfont\footnotesize\hyperref[q:#1]{\color{white}\ding{218} soruya dön (s.\,\pageref*{q:#1})}}},
+     coltitle=white,colbacktitle=sol,toptitle=4pt,bottomtitle=4pt,after skip=7pt]\phantomsection\label{s:#1}}
+  {\end{tcolorbox}}
+\newcommand{\adim}[1]{\par\smallskip{\sffamily\bfseries\color{sol}#1}\enspace}
+\newcommand{\sik}[1]{\par\smallskip{\sffamily\bfseries\color{exam}#1)}\enspace}
+\newcommand{\dikkat}[1]{\par\smallskip{\sffamily\bfseries\footnotesize\color{trap}DİKKAT:}\ {\small #1}}
+\newcommand{\puanla}[1]{\par\smallskip{\sffamily\bfseries\footnotesize\color{memo}PUAN GETİREN ADIMLAR:}\ {\small #1}}
+
+% ---------- grafik stili ----------
+\pgfplotsset{
+  ders/.style={width=\linewidth,height=5.2cm,axis lines=left,axis line style={soft},tick style={soft},
+     tick label style={font=\sffamily\footnotesize},label style={font=\sffamily\footnotesize},
+     /pgf/number format/use comma,/pgf/number format/1000 sep={},clip=false,
+     every axis plot/.append style={line width=0.9pt}},
+}
+\tikzset{>=Stealth,
+  kutu/.style={draw=navy,fill=navyL,rounded corners=2pt,font=\sffamily\footnotesize,align=center,inner sep=4pt},
+  kutuT/.style={kutu,draw=teal,fill=tealL},kutuE/.style={kutu,draw=exam,fill=examL},
+  ok/.style={->,draw=soft,line width=0.7pt}}
+
+% ---------- derse özel kısaltmalar (buraya) ----------
