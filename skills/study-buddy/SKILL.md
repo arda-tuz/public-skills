@@ -2,7 +2,7 @@
 name: "study-buddy"
 description: "Personal study partner for any course and exam (quiz, midterm, final). Sets up a self-updating study folder, reads the sources and the past exams, explains topics top-down, and writes study documents that read as one lesson built around what the exam asks (study books, guides, summaries, formula sheets), plus practice exams and annotated slides, while learning the user's preferences. Use whenever the user studies or prepares for a course or an exam, shares lecture notes, slides, homework or past questions, or asks for a study guide, a summary, practice questions or a plan, even if they only say 'ders çalışma', 'vize', 'final', 'quiz', 'çıkmış sorular', 'çalışma kitabı' or 'konu anlat'."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Study Buddy · system v4
@@ -87,6 +87,7 @@ The default for every study document, whatever its size. The user opens only thi
 - **Concise means nothing unnecessary; it never means summarised.** Page count is not a measure. Examples and solution steps are never cut (the reader skips what they already know). What goes: citations, repetition, commentary about the document or its analysis, insurance sentences, detail the exam will not reward.
 - **Calm.** No "this might also come up". Decide what is in, teach it, and leave the rest out.
 - **The learning pattern, repeated for each topic:** why and the big picture, one recipe, a fully worked example, a question the reader solves alone (retrieval), then the past questions.
+- **Try first, then turn the page.** Every task that has a solution (worked example, "try it yourself" question, past question) shows only the task, with everything needed to solve it, and its solution starts at the top of the following page, so the eye cannot slide to the answer while the reader works. The extra pages do not matter. Only a few-line illustration of how a rule reads, which sets no task, stays in place.
 
 The course's `kb/vision.md` holds this in the user's own words and wins over anything here: read it first. Then follow `references/study-document.md` for the method and the gates a document passes before the user sees it: numbers recomputed from raw data, a number diff against the previous version, a banned-phrase scan, rendered pages looked at, and a fresh reader.
 
@@ -112,7 +113,7 @@ This is what makes the system learn. Whenever the user states a preference, corr
 
 - Chat answers, annotated slides and `kb/` entries: every factual claim traces to a source location (grep it); anything else is labeled.
 - Numbers, arithmetic and code are run, not eyeballed. Practice and mock answers are checked against the sources by a fresh pass.
-- Every PDF: `python3 tools/buddy.py pdfcheck <pdf>` reports nothing, and its pages were rendered (`pages`) and looked at: missing or overlapping text, a heading stranded at a page bottom, near-empty pages, figures cut or split.
+- Every PDF: `python3 tools/buddy.py pdfcheck <pdf>` reports nothing, and its pages were rendered (`pages`) and looked at: missing or overlapping text, a heading stranded at a page bottom, near-empty pages (a task page left free for working is not one), figures cut or split.
 - Self-contained: no sentence leans on a reference. Study documents passed the gates of `references/study-document.md`.
 - Outputs carry a version number (`... v3.pdf`); older versions stay and the next revision starts from the newest. `kb/index.md` lists every new or changed file.
 - Clean up. The course folder keeps `kb/`, `tools/` (reusable helper scripts), the sources an output is built from (e.g. `study-pdf/*.tex`) and the versioned outputs. Build folders go once the output is published; page images rendered for checking, temporary copies, backups and agent workspaces never enter the course folder (use a scratch folder outside it).

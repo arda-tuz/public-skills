@@ -23,7 +23,7 @@ Moves a finished project from one GitHub repository to another as a calendar of 
 
 ### study-buddy
 
-Turns a folder of course material (slides, notes, books, past exams) into a study system that keeps itself up to date. It writes an `AGENTS.md` and a `kb/` folder of Markdown files that hold the course settings, a map of every file, your preferences, an analysis of past questions and your progress, so any later session picks up where the last one stopped. It explains topics from the big picture down and cites the page behind every answer. Its study documents read as one lesson built around what the exam asks, with every past question type solved and practice to try, and they pass checks of their numbers and layout before you see them. It also builds practice exams, annotated slides and tablet-ready PDFs. Its defaults and file templates are in Turkish. [More](skills/study-buddy/README.md).
+Turns a folder of course material (slides, notes, books, past exams) into a study system that keeps itself up to date. It writes an `AGENTS.md` and a `kb/` folder of Markdown files that hold the course settings, a map of every file, your preferences, an analysis of past questions and your progress, so any later session picks up where the last one stopped. It explains topics from the big picture down and cites the page behind every answer. Its study documents read as one lesson built around what the exam asks, with every past question type solved and practice to try (each solution on the page after its task), and they pass checks of their numbers and layout before you see them. It also builds practice exams, annotated slides and tablet-ready PDFs. Its defaults and file templates are in Turkish. [More](skills/study-buddy/README.md).
 
 ### web-course-complete
 

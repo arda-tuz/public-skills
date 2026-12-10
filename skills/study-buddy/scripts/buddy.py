@@ -437,8 +437,8 @@ def pdfcheck(pdf, bottom=None, ban=None):
     kinds = ('overflow', 'off-page', 'dead-link', 'unresolved', 'em-dash', 'banned', 'invisible', 'font', 'blank')
     print(f'{n} pages, {links} links, {len(running) + len({k[:3] for k in running_text} - running)} running header/footer rows · ' + ' · '.join(f'{k} {found[k]}' for k in kinds))
     if sparse:
-        print(f'Note, not counted: content ends in the top third of p. {", ".join(map(str, sparse))}. Fine at the end of a chapter; '
-              'elsewhere pull the content together.')
+        print(f'Note, not counted: content ends in the top third of p. {", ".join(map(str, sparse))}. Fine at the end of a chapter and on a task page '
+              'whose solution starts overleaf; elsewhere pull the content together.')
     if bottom is None:
         print(f'Lowest body text ends {lowest[0]:.1f} pt above the page bottom (p.{lowest[1]}). Without --bottom only text that runs into a '
               'running footer or leaves the page counts; pass the bottom margin of the layout in pt to catch every overrun.')

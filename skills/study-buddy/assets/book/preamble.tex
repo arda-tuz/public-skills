@@ -133,15 +133,34 @@
 \newenvironment{tuzak}{\begin{kutu}{trap}{trapL}{TUZAK}}{\end{kutu}}
 \newenvironment{ezberk}{\begin{kutu}{memo}{memoL}{BİREBİR EZBERLE}}{\end{kutu}}
 \newenvironment{sezgi}{\begin{kutu}{teal}{tealL}{SEZGİ}}{\end{kutu}}
-\newenvironment{dene}{\begin{kutu}{exam}{examL}{KENDİNİ DENE · önce çöz, sonra oku}}{\end{kutu}}
 \newenvironment{mini}[1]{\begin{kutu}{teal}{tealL}{#1}}{\end{kutu}}
-% Tam genişlikte, bölünmeyen örnek: \begin{ornekg}{başlık} soru metni \begin{multicols}{2} \oadim{1}{..} .. \end{multicols} \end{ornekg}
-% Çok sütunlu akışın (dış multicols) içine konmaz.
-\newtcolorbox{ornekg}[1]{enhanced,colback=white,colframe=teal,boxrule=0pt,leftrule=3.2pt,arc=1.5pt,
-  title={ÖRNEK · #1},coltitle=teal,colbacktitle=tealL,attach boxed title to top left={xshift=0pt,yshift=0pt},
+% Çözümü olan her işin çözümü arka sayfanın başındadır: okur önce kendisi dener, gözü cevaba kaymaz.
+% \arkadacevap[renk]{etiket}{ne}: soru kutusunun son satırı, "Önce kendin çöz, sonra bak: <ne> arka sayfada" bağlantısı.
+\newcommand{\arkadacevap}[3][teal]{\par{\sffamily\footnotesize\color{#1}\hfill Önce kendin çöz, sonra bak: \hyperref[#2]{#3 arka sayfada}~\ding{220}}\par}
+% Okurun kendi çözeceği soru, hemen ardından yalnız sonucu veren cevap kutusu (arka sayfanın başına düşer):
+%   \begin{dene} soru \end{dene}  \begin{denecevap} sonuç \end{denecevap}
+% dene sayfayı kapatır; \ikisutun, yanyana ya da dış multicols içine konmaz.
+\newcounter{deneno}
+\newenvironment{dene}{\stepcounter{deneno}\begin{kutu}{exam}{examL}{KENDİNİ DENE}}%
+  {\arkadacevap[exam]{dc:\thedeneno}{cevap}\end{kutu}\clearpage}
+\newenvironment{denecevap}{\begin{kutu}{exam}{examL}{KENDİNİ DENE · CEVAP}\phantomsection\label{dc:\thedeneno}}{\end{kutu}}
+% Çözümlü örnek iki kutudur, ikisi de tam genişlikte ve bölünmez:
+%   \begin{ornekq}{başlık} soru metni ve çözmek için gereken bütün veri \end{ornekq}
+%   \begin{ornekc}{başlık} \begin{multicols}{2} \oadim{1}{..} .. \end{multicols} \end{ornekc}   (hemen ardından)
+% ornekq sayfayı kapatır, ornekc arka sayfanın başına düşer; ornekq \ikisutun, yanyana ya da dış multicols içine konmaz.
+% ornekg: okura iş vermeyen, bir kuralın nasıl okunduğunu birkaç satırda gösteren küçük gösterim; çözümü olan örnek için değil.
+\tcbset{ornekkutu/.style={enhanced,colback=white,colframe=teal,boxrule=0pt,leftrule=3.2pt,arc=1.5pt,
+  coltitle=teal,colbacktitle=tealL,attach boxed title to top left={xshift=0pt,yshift=0pt},
   boxed title style={boxrule=0pt,colframe=tealL,colback=tealL,left=7pt,top=5pt,bottom=1pt,arc=0pt},top=6pt,
   borderline west={3.2pt}{0pt}{teal},borderline south={0.4pt}{0pt}{tealL},bottom=5pt,before skip=7pt,after skip=7pt,
-  before upper={\setlength{\parskip}{3pt}\raggedright\setlength{\multicolsep}{1pt}\abovedisplayskip=3pt plus 1pt\belowdisplayskip=3pt plus 1pt\abovedisplayshortskip=1pt\belowdisplayshortskip=2pt}}
+  before upper={\setlength{\parskip}{3pt}\raggedright\setlength{\multicolsep}{1pt}\abovedisplayskip=3pt plus 1pt\belowdisplayskip=3pt plus 1pt\abovedisplayshortskip=1pt\belowdisplayshortskip=2pt}}}
+\newtcolorbox{ornekg}[1]{ornekkutu,title={ÖRNEK · #1}}
+\newtcolorbox{ornekqkutu}[1]{ornekkutu,title={ÖRNEK · #1}}
+\newtcolorbox{ornekckutu}[1]{ornekkutu,title={ÖRNEK · #1 · ÇÖZÜM}}
+\newcounter{ornekno}
+\newenvironment{ornekq}[1]{\stepcounter{ornekno}\begin{ornekqkutu}{#1}}%
+  {\arkadacevap{os:\theornekno}{çözüm}\end{ornekqkutu}\clearpage}
+\newenvironment{ornekc}[1]{\begin{ornekckutu}{#1}\phantomsection\label{os:\theornekno}}{\end{ornekckutu}}
 \newcommand{\oadim}[2]{\par\penalty-50\vspace{3pt}{\sffamily\bfseries\color{teal}\daire{#1}\enspace #2}\par\nopagebreak\vspace{1pt}} % \oadim{1}{Tabloyu oku}
 % İki sütun, içerik elle bölünür ve yerinde kalır: \ikisutun{sol sütun}{sağ sütun}. Bir sayfaya sığan iki sütunlu her düzen
 % için bu kullanılır; multicols kutuları kendi dengesine göre sütundan sütuna, sayfadan sayfaya taşır.

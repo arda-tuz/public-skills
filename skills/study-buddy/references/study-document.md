@@ -17,15 +17,15 @@ In:
 - Prerequisites the reader lacks, taught inside the document and only as far as the exam needs (e.g. just enough integration), so nothing else has to be opened.
 - What the exam paper must show: the expected notation, the wording of a conclusion, what earns the marks.
 
-Out: whatever the vision's test removes. Under "tekrar eder" (`kb/course.md`) a topic never asked that helps solve nothing asked is left out; otherwise it stays with the space its priority deserves. Depth follows the target in `kb/course.md`: sections whose marks are certain are written for zero mistakes, hard sections to their basic recipe. Practice is enough when every asked type has at least two questions the reader can attempt before seeing a solution ("try it yourself" questions count). Then no mock exam is written into the document; where a type has fewer, add questions with new data, as one or two mock exams at the end that mirror the real one.
+Out: whatever the vision's test removes. Under "tekrar eder" (`kb/course.md`) a topic never asked that helps solve nothing asked is left out; otherwise it stays with the space its priority deserves. Depth follows the target in `kb/course.md`: sections whose marks are certain are written for zero mistakes, hard sections to their basic recipe. Practice is enough when every asked type has, besides its worked example, at least two questions for the reader to solve ("try it yourself" and past questions count). Then no mock exam is written into the document; where a type has fewer, add questions with new data, as one or two mock exams at the end that mirror the real one.
 
 If the exam hands out a formula sheet, reproduce it exactly, add an "on the sheet / not on the sheet (memorise)" table, and tag formulas throughout the document to match.
 
 ## 3. Shape
 
 - State the reading order once, at the start, and write so that it holds: nothing is used before it is taught.
-- Each topic follows the same pattern: why and the big picture (with a picture), one recipe, a fully worked example, a "try it yourself" question (a small variation of that example, with only the final answer given for checking), then the past questions. Deliberate repetition is allowed only in "try it yourself" and in the closing summary pages (formulas, traps).
-- A past question sits on its own page with room to work, its solution on the following page, so the reader can try before looking.
+- Each topic follows the same pattern: why and the big picture (with a picture), one recipe, a fully worked example, a "try it yourself" question (a small variation of that example; only its final answer is given, for checking), then the past questions. Deliberate repetition is allowed only in "try it yourself" and in the closing summary pages (formulas, traps).
+- Every task with a solution lets the reader try first. The worked example, the "try it yourself" question and the past question each show only the task, and the solution (for "try it yourself", the final answer) starts at the top of the following page, so the eye cannot slide to it while the reader works. The task carries everything needed to solve it: a table that the solution builds from raw data is given in the task in its raw form. A past question also gets room to work on its own page. The extra pages do not matter. Only a few-line illustration that shows how a rule reads and sets the reader no task stays in place.
 - Topics are grouped and linked, big picture to detail. A comparison is a table, a process is numbered steps, a distribution or relationship is a drawing. Typeset maths, never raw text.
 - White space is fine; cramming is not. Page count is free.
 
@@ -58,7 +58,7 @@ Build it with one owner per source (parallel agents for a large course) and make
 | Nothing lost | from the second version on: `python3 tools/buddy.py numdiff <previous version> <new version>` over the document's own text sources (`.tex`, `.md`); `--all` when one- and two-digit numbers carry meaning | every vanished and every new number is explained (a removed note, a moved example, a named change) |
 | Voice | `pdfcheck <pdf> --ban '<regex>'` with the course's provenance words, e.g. `(?i)defterde\|notlarda\|slaytta\|videoda\|anahtarda\|bkz\.` | no hits; references written by hand ("Bölüm 3'te") point to the right place in the new structure |
 | Layout | `pdfcheck <pdf> --bottom <bottom margin in pt>`; the build log (the starter's `build.sh` runs both and fails on either) | nothing reported: no text past the margin or into the footer, no dead link, no "??", no invisible text, fonts embedded; zero overfull boxes; no `<...>` placeholder left |
-| Eyes | `python3 tools/buddy.py pages <pdf> <scratch folder> --sheet 4x3`, then single pages where something looks off | no stranded heading, near-empty page, split figure, overlap or broken character |
+| Eyes | `python3 tools/buddy.py pages <pdf> <scratch folder> --sheet 4x3`, then single pages where something looks off | every solution starts at the top of the page after its task; no stranded heading, near-empty page (a task page left free for working is not one), split figure, overlap or broken character |
 | Fresh reader | an agent given only the document (no sources, no conversation) reads a chapter as the student and solves its "try it yourself" questions; without subagents, a separate pass of your own over the PDF's text alone (`python3 tools/buddy.py text <pdf>`) | it never had to stop: no undefined term, no jump between steps, no sentence about another source, one voice throughout |
 
 A verify script, complete:

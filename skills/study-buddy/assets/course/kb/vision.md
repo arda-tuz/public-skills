@@ -8,6 +8,7 @@ Kullanıcı yalnız bu belgeyi açacak, baştan sona takılmadan okuyacak, sorul
 - Bir öğretmenin tek sesle, sırayla anlattığı bir ders: her şey okurun o an bildiğinin üstüne kurulur, hiçbir terim tanımlanmadan kullanılmaz, hiçbir adım atlanmaz.
 - Takılmadan akılan bir metin. Okur "bu nereden çıktı?", "bu ne demek?", "bunu neden okuyorum?" diye durmaz.
 - Öğrenme bilimine göre kurulu: önce neden ve büyük resim, sonra tek bir yol (reçete), sonra tam çözümlü örnek, sonra okurun kendi çözdüğü soru (geri çağırma), sonra çıkmış sorular. Aynı kalıp her konuda tekrar eder.
+- Okur önce kendisi dener: çözümü olan her örneğin ve sorunun çözümü arka sayfadadır, böylece çözmeye çalışırken gözü cevaba kaymaz. Bunun için artan sayfa sayısı sorun değildir.
 - Sınavın etrafında kurulu: çıkmış sorular ve hocanın soru sorma biçimi belgenin iskeletidir.
 - Görsel: tabloyla, grafikle ya da şekille gösterilebilen şey düz yazıyla anlatılmaz.
 

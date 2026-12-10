@@ -32,7 +32,7 @@
     },
     {
       "name": "study-buddy",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Study partner for a course and its exams: a self-updating study folder, past-question analysis, study documents that read as one lesson built around what the exam asks, practice exams and annotated slides",
       "source": "./",
       "strict": false,
