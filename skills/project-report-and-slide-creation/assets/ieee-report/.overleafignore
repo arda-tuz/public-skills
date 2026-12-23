@@ -1,0 +1,8 @@
+# Read by overleaf-axi sync (gitignore syntax), on top of its built-in list of LaTeX build files.
+# Overleaf compiles its own PDF, so local build outputs stay local.
+/main.pdf
+sections/*.pdf
+*.bbl
+*.pyg
+_minted*/
+.gitignore

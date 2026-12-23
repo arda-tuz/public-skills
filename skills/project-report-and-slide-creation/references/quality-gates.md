@@ -11,8 +11,8 @@ Run all of them on the final versions. Fix what they find, and run them again af
   - Every `\cite` key exists in `references.bib`.
   - Every bib entry is cited.
   - BibTeX reports no missing fields that would print as blanks.
-- **The Overleaf copy.** The Overleaf PDF has the same page count as the local one, and `olcli diff --name-only`
-  is empty.
+- **The Overleaf copy.** The Overleaf PDF has the same page count as the local one, and `overleaf-axi sync status`
+  shows 0 files that differ.
 
 ## 2. Every page is full and nothing overflows
 
@@ -111,7 +111,7 @@ documents are otherwise exempt.
 - **The files.** Put the final files in `deliverables/` under the agreed names.
 - **The summary.** Give the user a short summary:
   - each file and its purpose;
-  - the Overleaf project, and any setting the user must change by hand, such as the main document;
+  - the Overleaf project, with its address;
   - what was run or generated, with its cost if any;
   - how the talk is delivered, and for a video what `video.md` asks the summary to say;
   - whether the research round ran, and how many sources it kept;

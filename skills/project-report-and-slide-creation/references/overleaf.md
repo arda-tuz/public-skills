@@ -1,62 +1,60 @@
 # Keeping the report in sync with Overleaf
 
-Use the `overleaf` skill's CLI, `olcli`. One olcli feature is essential: `push` must keep nested folders. Check the
-version on PATH: `olcli push --help` or its README should mention nested folders, and `olcli pdf --help` should
-offer `-r`.
-- Old releases flatten `sections/x.tex` into the project root, which breaks the layout.
-- If the CLI on PATH is old, put a current `@aloth/olcli` in front of it before doing anything else.
+Use the `overleaf-axi` skill and its CLI, `overleaf-axi`. It keeps a local folder and an Overleaf project in step,
+compiles there, and reads the log. If the command is missing, install it from
+https://github.com/arda-tuz/axi-any-website (folder `tools/overleaf-axi`).
 
-## Credentials without touching the user's global login
+## Whose account
 
-- **Where the cookie goes.** Write the `overleaf_session2` cookie value into `deliverables/report-<kind>/.olauth`
-  and `chmod 600` it, in the order given under "Project setup". `olcli` reads `.olauth` from the folder it runs in.
-- **Why not a global login.** Do not use `olcli auth`: it would overwrite whatever account the user's global
-  config holds.
-- **Keeping it private.**
-  - The ignore rule comes first. A cookie file that exists before its rule can enter the project's git history
-    through any `git add -A`.
-  - The template's `.gitignore` already lists `.olauth`.
-  - `olcli` never uploads dotfiles, and the template's `.olignore` lists `.olauth` again as a second guard.
-  - The `push --dry-run --show-ignored` step below confirms that the file stays local.
-  - Never print the cookie, and never write it to notes, logs or any other file.
-- **Checking it works.** From the report folder, run `olcli auth status` (called `olcli whoami` before 0.16) and
-  `olcli list`. If the cookie is rejected or
-  shows no projects, stop and ask for a fresh one. This is one of the few blockers worth a question.
+- **Check first:** `overleaf-axi auth status`. A valid session needs nothing more; do not ask the user for a cookie.
+- **No session:** `overleaf-axi auth import --browser any` takes it from a browser on this computer that is signed in
+  to Overleaf. If no browser is, ask the user to sign in to one. This is one of the few blockers worth a question.
+- **The project belongs to another account** (a teammate's, for example): give that account a state folder of its own,
+  so the user's session stays as it is. Put `OVERLEAF_AXI_HOME=~/.config/overleaf-axi-<name>` in front of every
+  `overleaf-axi` command of the run, and store that account's session there once:
+  `OVERLEAF_AXI_HOME=... overleaf-axi auth import --format header --file <file>`, where the file holds
+  `overleaf_session2=<value>`. Delete the file afterwards.
+- **Keeping it private.** The session never lies in the report folder or the project's repository. Never print a
+  cookie, and never write one to notes, logs or any other file.
 
 ## Project setup
 
-Do this before copying the rest of the template, so the pull cannot clash with it. Every command runs from the
-report folder, because that is where `.olauth` and the `.olcli.json` written by the pull live.
+Do this before copying the rest of the template, so the pull cannot clash with it.
 
-1. Create `deliverables/report-<kind>/` and `cd` into it.
-2. Copy the template's `.gitignore` and `.olignore` into it. If an installer dropped them, write a `.gitignore`
-   that lists `.olauth`. Inside a git repository, `git check-ignore -q .olauth` must now succeed.
-3. Only then write `.olauth` and `chmod 600` it.
-4. If no project has the name, create one with `olcli project create "<name>"` (blank).
-5. Run `olcli pull "<name>" .`.
-6. If the pulled content is anything more than an empty template, back it up before replacing anything:
-   `olcli zip "<name>" -o ../notes/overleaf-backup-before-<kind>.zip`. Without `-o` the zip lands in the report
-   folder and goes up with the next push.
-7. Copy `assets/ieee-report/.` over it.
-- **Main document.** Keep the root document as `main.tex`, which is Overleaf's default.
-  - If an existing project has a different main document, compile with `-r main.tex`.
-  - Tell the user in the summary that they can set *Menu → Main document* to `main.tex`. Alternatively, delete the
-    stale root file after the backup, if it is clearly superseded.
+1. If no project has the name, create one: `overleaf-axi projects create "<name>"`.
+2. `overleaf-axi sync pull "<name>" deliverables/report-<kind>`, then `cd` into that folder. The folder now knows its
+   project (`.overleaf-axi/`), so the `sync` commands below need no name.
+3. If the pulled content is anything more than an empty template, back it up before replacing anything:
+   `overleaf-axi projects download "<name>" --out ../notes/overleaf-backup-before-<kind>.zip`.
+4. Copy `assets/ieee-report/.` over it, dotfiles included: `.overleafignore` keeps local build files out of Overleaf,
+   and `.gitignore` keeps them and `.overleaf-axi/` out of git. If an installer dropped them, write them again.
+
+- **A folder from an earlier run without `.overleaf-axi/`.** Older versions of this skill used another tool.
+  - First put the template's `.overleafignore` into the folder, and delete `.olauth` if it is there: it holds a
+    session cookie, and a push would upload it. `.olcli.json` names the project; delete it and `.olignore` afterwards.
+  - Then `overleaf-axi sync link "<name>" .` ties the folder to its project without changing a file. Read
+    `overleaf-axi sync diff` before the first push.
+- **Main document.** Keep the root document as `main.tex`, which is Overleaf's default. If an existing project
+  compiles another file, change it after the first push: `overleaf-axi projects set "<name>" --main main.tex`.
 
 ## Push, compile, verify
 
 ```bash
-olcli push --dry-run --show-ignored   # see what will go up; local PDFs and build files stay local
-olcli push --all                      # first upload; later pushes upload only changed files
-olcli pdf -r main.tex -o ../<kind>-report.pdf
-olcli output log -r main.tex -o ../notes/overleaf-<kind>.log
-olcli diff --name-only                # empty when the remote matches the local folder
+overleaf-axi sync push --dry-run      # see what will go up; local PDFs and build files stay local
+overleaf-axi sync push                # sends only what changed
+overleaf-axi compile pdf "<name>" --out ../<kind>-report.pdf          # names every error with its file and line
+overleaf-axi compile output "<name>" output.log --last --out ../notes/overleaf-<kind>.log
+overleaf-axi sync status              # "0 files that differ" when Overleaf matches the folder
 ```
 
 - **Read the Overleaf log as closely as the local one.** Overleaf runs a newer TeX Live, so a clean local build
-  is not proof.
-- **The delivered PDF is the Overleaf one.** Its page count must match the local build.
-- **Deletions are opt-in.** Use `push --delete` only for files this run created or replaced, after the backup.
+  is not proof. `overleaf-axi compile run "<name>" --last` lists its errors, warnings and overfull boxes.
+- **The delivered PDF is the Overleaf one.** Its page count must match the local build. A PDF can exist although
+  LaTeX met errors, so read `errors` in the answer too.
+- **Compile after every push.** `--last` reuses the last compile, which can be older than the text.
+- **When someone edited on Overleaf meanwhile,** the push puts both changes together. If the same lines changed on
+  both sides, that file is not sent and `left` names the lines: read them, then decide with `--mine` or `--theirs`.
+- **Deletions are opt-in.** Use `sync push --delete` only for files this run created or replaced, after the backup.
 
 ## Local only
 

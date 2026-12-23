@@ -3,7 +3,7 @@ name: project-report-and-slide-creation
 description: Turns a finished project in the workspace into its academic deliverables, unattended after one round of questions. It writes an IEEE-format LaTeX report (proposal, interim/status or final) kept on Overleaf, with data figures by the scientific-figure-making skill. It builds the presentation deck (.pptx and .pdf) with the slides skill. It writes study documents (project primer, personal study guide, run of show and script, demo runbook and cheat sheet, likely questions). The talk can be live or a video; for a video the script becomes a reading text and the ai-video-presentation skill builds it from webcam recordings. It runs the project when results are missing, runs one research round when sources are thin, and can follow one storyline. Use it whenever the user wants a report, paper, write-up, proposal, interim or status report, presentation, slides, or material to prepare for presenting or demoing a project, solo or team, even if they only say "raporu yaz", "sunumu hazırla" or "write the final report".
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Project report and slide creation
@@ -28,7 +28,7 @@ Before anything else, read `settings.md`. It holds the research team's models an
    - whether there is a demo, and what running things would cost.
 
    The survey decides which questions are worth asking.
-2. **Ask once** (`references/intake.md`). Gather in one round everything only the user can give, such as names, Overleaf project and cookie, deliverables, scope, lengths, who presents what, and whether the talk is given live or as a video. Offer defaults. After this round the run is autonomous. Stop again only for a genuine blocker, such as a rejected cookie, a cost the user did not approve, or overwriting someone's Overleaf content.
+2. **Ask once** (`references/intake.md`). Gather in one round everything only the user can give, such as names, Overleaf project, deliverables, scope, lengths, who presents what, and whether the talk is given live or as a video. Offer defaults. After this round the run is autonomous. Stop again only for a genuine blocker, such as an Overleaf account that cannot be reached, a cost the user did not approve, or overwriting someone's Overleaf content.
 3. **Understand the project and write the fact sheet** (`references/scope.md`).
    - Read the code itself; documentation tells you where to look, and the code tells you what is true.
    - Material already written for the report comes first: an earlier report, or a document prepared as the report's source. Reuse its text, tables, figures and numbers after checking them against the code, and change only the form.
@@ -153,7 +153,7 @@ The talk is delivered in one of two ways. The user chooses at intake:
 - Fix gaps through content and float placement, never by changing the class's margins, fonts or spacing.
 
 **Accounts, money and the user's files are handled with care.**
-- The Overleaf cookie lives only in the report folder's git-ignored `.olauth`; never print it.
+- The Overleaf session lives only in `overleaf-axi`'s own state folder; never print a cookie or store one in the project.
 - Before replacing an existing Overleaf project's content, back it up.
 - Runs that cost money or need the user's credentials happen only with their approval from intake.
 - Commit or push the project's git repository only when asked.

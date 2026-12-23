@@ -22,7 +22,7 @@ Any deliverable can be in any language you ask for. Without an instruction, the 
 ## Requirements
 
 - A LaTeX distribution with `pdflatex` and `bibtex`. The template loads `minted`, so a local build needs Python's Pygments and `-shell-escape`.
-- [`olcli`](https://www.npmjs.com/package/@aloth/olcli) in a version whose `push` keeps nested folders, and your `overleaf_session2` cookie. Without Overleaf, the skill delivers the folder and a zip you can upload.
+- For Overleaf: [`overleaf-axi`](https://github.com/arda-tuz/axi-any-website/tree/master/tools/overleaf-axi) and a browser on the same computer that is signed in to Overleaf. The tool takes the session from there, so you never copy a cookie. Without Overleaf, the skill delivers the folder and a zip you can upload.
 - `pdftoppm` (Poppler), to render and inspect the pages.
 - Claude Code. The skill is written for it: the research round uses its Workflow tool, and the plugin install below is what brings `scientific-figure-making` along.
 - For the deck, the `slides` skill if you have it. It does not come with Claude Code; without it the deck is built with Anthropic's `pptx` skill, when your Claude account offers it, or with PptxGenJS directly. LibreOffice exports the PDF.
@@ -31,11 +31,11 @@ Any deliverable can be in any language you ask for. Without an instruction, the 
 - For a talk delivered as a video: the [`ai-video-presentation`](../ai-video-presentation) skill, also in this repository and installed on its own. Without it you still get the run of show, the reading scripts, the recording instructions and the prepared `video/` folder, and the summary says that the video step waits.
 - Whatever your own project needs to run.
 
-The research round uses Claude Code's Workflow tool. The Overleaf cookie stays in the report folder's git-ignored `.olauth` and is never printed.
+The research round uses Claude Code's Workflow tool. The Overleaf session stays in `overleaf-axi`'s own state folder and is never printed or stored in your project.
 
 ## Status
 
-The report path has been used end to end on a real project, from the questions to the Overleaf compile, and once more with the figure policy and `scientific-figure-making`. The plugin install, with `scientific-figure-making` arriving as a dependency and moving to a new upstream commit on update, was tested in a clean Claude Code home. The run of show and the choice between live and video were tried on a small example project: a first run for a video, then a switch to live, which changed only the delivery page and left the run of show, the deck and the script text byte for byte the same. The run of show loads in `ai-video-presentation` as it stands. No video has been built through this hand-over on a real project yet.
+The report path has been used end to end on a real project, from the questions to the Overleaf compile, and once more with the figure policy and `scientific-figure-making`. The plugin install, with `scientific-figure-making` arriving as a dependency and moving to a new upstream commit on update, was tested in a clean Claude Code home. The run of show and the choice between live and video were tried on a small example project: a first run for a video, then a switch to live, which changed only the delivery page and left the run of show, the deck and the script text byte for byte the same. The run of show loads in `ai-video-presentation` as it stands. No video has been built through this hand-over on a real project yet. The Overleaf steps moved to `overleaf-axi` in 1.5.0; each of them, from creating the project to a conflict on the same line, was run on a test project.
 
 ## Install
 

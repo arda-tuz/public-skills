@@ -33,7 +33,7 @@ Skim enough to know what to ask. Deep reading comes later, in `scope.md`.
 Put everything in a single message. Ask only for what the survey and the user's own request did not settle. Give
 a default for each item, so that "defaults are fine" is a complete answer. When the AskUserQuestion tool is
 available, use it for the multiple-choice items (up to four per call, back to back). Ask free-form items such as
-names, links and the cookie in plain text in the same round.
+names and links in plain text in the same round.
 
 Do not ask about story mode here unless the user raised it; `SKILL.md` says when it is offered.
 
@@ -70,7 +70,8 @@ Typical items, each only when still unknown:
 6. **Study documents:** for whom, and which sections each one gets: the study of their own part, the
    presentation script, the demo runbook, likely questions. A demo cheat sheet is a separate file, chosen the
    same way. Also the language, with its default and the term rule in `settings.md`.
-7. **Overleaf:** the project name for each report and the `overleaf_session2` cookie value, or "local only".
+7. **Overleaf:** the project name for each report, or "local only". Ask about the account only when
+   `overleaf-axi auth status` shows no session, or when the project belongs to somebody else (`overleaf.md`).
 8. **Approvals:** running anything that costs money, uses the user's API keys, or runs for a long time, if the
    evidence step needs it, or if a video needs a real run of the demo (`video.md`).
 9. **Output folder**, if `deliverables/` does not suit.
@@ -93,9 +94,9 @@ This order is about instructions. For facts, the code and the results win over e
 
 ## 3. Record the answers, then work
 
-- Write the answers to `deliverables/notes/intake.md`, without the cookie. The delivery of the talk is one line
+- Write the answers to `deliverables/notes/intake.md`, never a cookie. The delivery of the talk is one line
   there: `Presentation delivery: live` or `Presentation delivery: video`.
-- Check the Overleaf access straight away (`references/overleaf.md`). An expired cookie is cheaper to fix now
+- Check the Overleaf access straight away (`references/overleaf.md`). A missing session is cheaper to fix now
   than at the end.
 - From here on, decide for yourself.
 - Ask again only for a genuine blocker. That means a credential that does not work, a cost the user did not

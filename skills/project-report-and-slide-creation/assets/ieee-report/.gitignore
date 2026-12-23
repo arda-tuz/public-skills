@@ -1,6 +1,5 @@
-# Overleaf session cookie (read by olcli from this folder). Never commit it.
-.olauth
-.olcli-diff/
+# What overleaf-axi remembers of the last sync with Overleaf.
+.overleaf-axi/
 
 # LaTeX build artifacts
 *.aux

@@ -35,8 +35,8 @@ report-<kind>/
 ├── tables/               one .tex per table (main-results.tex), \input from its section
 ├── code/                 code excerpts as images, if any
 ├── references.bib        only the entries the text cites
-├── .olignore             keeps local build files out of Overleaf
-└── .gitignore            keeps .olauth and build files out of git
+├── .overleafignore       keeps local build files out of Overleaf
+└── .gitignore            keeps build files and .overleaf-axi/ out of git
 ```
 
 - **Section files.** Each one starts with `\documentclass[../main.tex]{subfiles}`, so it also compiles on its own.
