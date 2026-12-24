@@ -68,7 +68,7 @@
     },
     {
       "name": "vidlens-motion",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Takes an animation, game scene or effect in a video apart into timing, curves, camera, poses and pictures, so that an agent can rebuild it with the same feel",
       "source": "./",
       "strict": false,

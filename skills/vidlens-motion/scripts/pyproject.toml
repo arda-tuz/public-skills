@@ -1,6 +1,6 @@
 [project]
 name = "vidlens-motion"
-version = "1.1.0"
+version = "1.1.1"
 description = "Measures the motion in a video, so that an AI agent can rebuild an animation with the same timing, weight and feel."
 requires-python = ">=3.11,<3.13"
 dependencies = [

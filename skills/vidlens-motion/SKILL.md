@@ -2,7 +2,7 @@
 name: vidlens-motion
 description: Turn a video of an animation, game scene, VFX or UI motion into exact reference material - text, numbers, curves, graphs, frames, cutouts - so that it can be rebuilt with the same look, timing, weight and feel. Measures what still pictures cannot show (hit stop, screen shake, camera path, easing, springs, gravity, run cycles, flashes, cadence such as on twos, sound attacks), follows a character or object, and answers any other question about the picture over time without new scripts. Use whenever a task is to recreate, copy, analyse, tune or describe motion or a scene from a video or screen recording, in any engine or 3D tool, even if the user only says "bu animasyonu yap", "bunun aynısını oyunuma koy", "bu videodaki modeli çıkar" or "make it feel like this clip". For lectures, talks and tutorials use vidlens-study instead.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # vidlens-motion
