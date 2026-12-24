@@ -2,7 +2,7 @@
 name: vidlens-study
 description: Understand any video without watching it - turns a video file or URL (YouTube and others) into a timestamped transcript matched with the few frames that hold everything shown on screen. Use whenever a task involves a video or audio recording, such as studying a recorded lecture or Zoom/Meet class (what was written on the board or tablet, which questions were shown, what the teacher stressed), pulling the commands out of a terminal or coding tutorial, summarising or searching a talk, transcribing speech (Turkish, English, mixed Turkish-English, Spanish, Chinese), or recreating an animation from exact frames, sprite sheet and timing. Use it even if the user only gives a video path or link, or says "bu videoyu izle", "dersi özetle", "videodaki komutları çıkar". Never write new ffmpeg/whisper scripts for this.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # vidlens-study

@@ -29,7 +29,7 @@ course code 25 times into a break. So a window with very few words, or with a hi
 probability near zero, is decoded again without the hint. That removed all 25 and changed nothing in the table.
 
 **Search** (`search.py`). Case, accents and the softened last consonant of Turkish words do not matter ("sıklık" finds
-"sıklığı"). Only when nothing matches are similar words and neighbouring sentences shown, and marked as such, because an
+"sıklığı", but not "kesikliği": a match begins where a word begins). Only when nothing matches are similar words and neighbouring sentences shown, and marked as such, because an
 empty answer would be read as "the video does not say it".
 
 **Frames** (`visual.py`). One rule: no ink may leave the screen before it is in a chosen frame. The fullest state is held

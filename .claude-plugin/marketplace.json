@@ -68,7 +68,7 @@
     },
     {
       "name": "vidlens-study",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Turns a lecture, talk or tutorial video into a searchable transcript matched with the few frames that hold everything shown on the screen, handwriting included",
       "source": "./",
       "strict": false,

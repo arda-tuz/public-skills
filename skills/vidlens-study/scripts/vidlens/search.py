@@ -2,7 +2,8 @@
 
 A search that finds nothing is read as "the video does not say it", so it must not miss a word for its ending. Turkish
 softens the last consonant (sıklık, sıklığı; kitap, kitabı), and a speech model mishears rare words. The first is always
-matched; words that are only similar, or that stand in two neighbouring sentences, are shown when nothing else is found.
+matched, but only from the start of a word: "sıklık" is not in "kesikliği". Words that are only similar, that hold the
+wanted one inside them (MemRegWrite), or that stand in two neighbouring sentences, are shown when nothing else is found.
 """
 
 from __future__ import annotations
@@ -24,9 +25,10 @@ def words(text: str) -> list[str]:
     return re.sub(r"[-‐-―]", " ", report.fold(text)).split()  # "Rao-Cramer" also finds "Cramér-Rao"
 
 
-def _pattern(word: str) -> re.Pattern:
+def _pattern(word: str, inside: bool) -> re.Pattern:
     soft = len(word) > 3 and word.isalpha() and word[-1] in SOFT
-    return re.compile(re.escape(word[:-1]) + SOFT[word[-1]] if soft else re.escape(word))
+    start = r"(?<![^\W_])" if word[0].isalnum() and not inside else ""
+    return re.compile(start + (re.escape(word[:-1]) + SOFT[word[-1]] if soft else re.escape(word)))
 
 
 def _similar(want: str, text: str) -> bool:
@@ -44,7 +46,7 @@ def _matchers(want: list[str], texts: list[str], close: bool) -> list[Callable[[
     known = {t for text in texts for t in re.findall(r"\w+", text)} if close else set()
 
     def test(word: str) -> Callable[[str], bool]:
-        pattern = _pattern(word)
+        pattern = _pattern(word, inside=close)
         alike = {t for t in known if _similar(word, t)}
         return lambda text: (
             bool(pattern.search(text)) or not alike.isdisjoint(re.findall(r"\w+", text) if alike else ())
@@ -120,7 +122,7 @@ def show(folder: Path, want: list[str], most: int, title: str = "", close: bool 
         if not hits and close and (hits := look(True)):
             total += len(hits)
             parts.append(
-                f"  but similar words, or the words in two sentences: {len(hits)}"
+                f"  but similar words, inside other words, or in two sentences: {len(hits)}"
                 + (f", first {CLOSE} shown" if len(hits) > CLOSE else "")
             )
             parts += hits[:CLOSE]
