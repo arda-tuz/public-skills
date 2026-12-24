@@ -67,6 +67,14 @@
       "skills": ["./scientific-figure-making"]
     },
     {
+      "name": "vidlens-motion",
+      "version": "1.0.0",
+      "description": "Takes an animation, game scene or effect in a video apart into timing, curves, camera, poses and pictures, so that an agent can rebuild it with the same feel",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/vidlens-motion"]
+    },
+    {
       "name": "vidlens-study",
       "version": "1.0.2",
       "description": "Turns a lecture, talk or tutorial video into a searchable transcript matched with the few frames that hold everything shown on the screen, handwriting included",

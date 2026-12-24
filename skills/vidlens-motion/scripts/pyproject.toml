@@ -1,0 +1,41 @@
+[project]
+name = "vidlens-motion"
+version = "1.0.0"
+description = "Measures the motion in a video, so that an AI agent can rebuild an animation with the same timing, weight and feel."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy>=2",
+  "scipy>=1.14",
+  "matplotlib>=3.9",
+  "opencv-python-headless>=4.10",
+  "torch>=2.7",
+  "torchvision",
+  "transformers>=5.0,<6",  # Sam2VideoModel; the session object is filled by hand, so stay within one major version
+  "yt-dlp[default]",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[project.scripts]
+vidlens-motion = "vidlens_motion.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vidlens_motion"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]  # the formatter keeps code short; the long lines left are messages

@@ -12,6 +12,7 @@ Agent skills I build and want to share with other people. Instead of a separate 
 | [`web-course-complete`](skills/web-course-complete) | Web course completion with browser use, computer use and local practice | Any agent with browser and computer-use tools |
 | [`project-report-and-slide-creation`](skills/project-report-and-slide-creation) | IEEE report on Overleaf, presentation deck and study documents from a finished project | Claude Code only, best as a plugin |
 | [`ai-video-presentation`](skills/ai-video-presentation) | Presentation video from webcam recordings, slides and a live demo, solo or group | Any agent with ffmpeg, Node.js, Python 3 and Chrome |
+| [`vidlens-motion`](skills/vidlens-motion) | An animation or game scene in a video as timing, curves, camera, poses and pictures, ready to be rebuilt | Any agent that sees images, on Linux, best with an NVIDIA GPU |
 | [`vidlens-study`](skills/vidlens-study) | Any video as a transcript matched with the few frames that matter, handwriting included | Any agent that sees images, on Linux with an NVIDIA GPU |
 
 ### create-uml-seq-diagram
@@ -37,6 +38,10 @@ Turns a finished project into its academic deliverables after one round of quest
 ### ai-video-presentation
 
 Turns webcam recordings of people presenting into a finished presentation video, for one speaker or a group. Nobody records their screen: the agent finds the parts in the speech, cuts slips and dead air, and puts every part under its slide or under a live demo of the running application, which a browser performs at the seconds the recorded voice talks about each thing. It adds the webcam, levels the voices and measures the finished file against its plan. There are two looks: `guided`, with a pointer and a frame on what is being said and the title, speakers, sections and a clock around the picture, and `plain`, which looks like a live screen recording. Before it starts, the agent tells you how it would make the video and what else you could have, and waits for your answer. For a time limit it lists the ways to get there with their numbers, and a faster or shorter version is always a second file beside the video at its own speed. It makes only the video: the deck, the programme and the text come from you or from `project-report-and-slide-creation`, which calls it for a talk delivered as a video. [More](skills/ai-video-presentation/README.md).
+
+### vidlens-motion
+
+Takes an animation, a game scene or an effect in a video apart so that an agent can rebuild it with the same timing, weight and feel. It measures what still pictures cannot show: hit stop, screen shake, camera path, easing, springs, gravity, cycles, flashes and the frame each sound falls on. It follows a character or an object, arms and legs included, reads what is said over the video through `vidlens-study`, and puts a rebuild beside its original. It explains the video and leaves the building to other tools. In tests it was a clear gain for measuring and for facts that are only spoken; for rebuilding whole scenes it is a check on quality that costs more time. [More](skills/vidlens-motion/README.md).
 
 ### vidlens-study
 
@@ -85,6 +90,7 @@ On Claude Code 2.1.275 or later, one command adds the marketplace and installs a
 /plugin install web-course-complete --marketplace arda-tuz/public-skills
 /plugin install project-report-and-slide-creation --marketplace arda-tuz/public-skills
 /plugin install ai-video-presentation --marketplace arda-tuz/public-skills
+/plugin install vidlens-motion --marketplace arda-tuz/public-skills
 /plugin install vidlens-study --marketplace arda-tuz/public-skills
 ```
 

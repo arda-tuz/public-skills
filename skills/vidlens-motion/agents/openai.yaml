@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vidlens Motion"
+  short_description: "Measures timing, camera, impact and curves of an animation so that it can be rebuilt with the same feel"
+  default_prompt: "Use $vidlens-motion to rebuild the attack in this game clip with the same timing and weight."
