@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vidlens Study"
+  short_description: "Any video as a transcript matched with the few frames that hold what was on the screen"
+  default_prompt: "Use $vidlens-study to process this lecture recording and tell me what was taught, with the times."

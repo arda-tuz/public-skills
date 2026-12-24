@@ -12,6 +12,7 @@ Agent skills I build and want to share with other people. Instead of a separate 
 | [`web-course-complete`](skills/web-course-complete) | Web course completion with browser use, computer use and local practice | Any agent with browser and computer-use tools |
 | [`project-report-and-slide-creation`](skills/project-report-and-slide-creation) | IEEE report on Overleaf, presentation deck and study documents from a finished project | Claude Code only, best as a plugin |
 | [`ai-video-presentation`](skills/ai-video-presentation) | Presentation video from webcam recordings, slides and a live demo, solo or group | Any agent with ffmpeg, Node.js, Python 3 and Chrome |
+| [`vidlens-study`](skills/vidlens-study) | Any video as a transcript matched with the few frames that matter, handwriting included | Any agent that sees images, on Linux with an NVIDIA GPU |
 
 ### create-uml-seq-diagram
 
@@ -36,6 +37,10 @@ Turns a finished project into its academic deliverables after one round of quest
 ### ai-video-presentation
 
 Turns webcam recordings of people presenting into a finished presentation video, for one speaker or a group. Nobody records their screen: the agent finds the parts in the speech, cuts slips and dead air, and puts every part under its slide or under a live demo of the running application, which a browser performs at the seconds the recorded voice talks about each thing. It adds the webcam, levels the voices and measures the finished file against its plan. There are two looks: `guided`, with a pointer and a frame on what is being said and the title, speakers, sections and a clock around the picture, and `plain`, which looks like a live screen recording. Before it starts, the agent tells you how it would make the video and what else you could have, and waits for your answer. For a time limit it lists the ways to get there with their numbers, and a faster or shorter version is always a second file beside the video at its own speed. It makes only the video: the deck, the programme and the text come from you or from `project-report-and-slide-creation`, which calls it for a talk delivered as a video. [More](skills/ai-video-presentation/README.md).
+
+### vidlens-study
+
+Lets an agent work with a video it cannot watch, above all a recorded lecture. It runs on your own graphics card: the speech becomes a timed transcript, and one rule picks the frames, namely that no writing may leave the screen before it is in a saved frame. Agents then read every image once and store handwriting as text, formulas as LaTeX, diagrams as Mermaid, and charts and tables as Markdown, so later questions are answered by searching text and the video is opened again only for a detail. With the terms found on the screen it recognises the speech a second time, which fixes many misheard technical words. It was tested on Turkish, English and mixed lectures, and it needs Linux and an NVIDIA graphics card. [More](skills/vidlens-study/README.md).
 
 ## Install
 
@@ -80,6 +85,7 @@ On Claude Code 2.1.275 or later, one command adds the marketplace and installs a
 /plugin install web-course-complete --marketplace arda-tuz/public-skills
 /plugin install project-report-and-slide-creation --marketplace arda-tuz/public-skills
 /plugin install ai-video-presentation --marketplace arda-tuz/public-skills
+/plugin install vidlens-study --marketplace arda-tuz/public-skills
 ```
 
 The install dialog asks for the scope: user, project (shared through the repository's `.claude/settings.json`) or local (this repository, only for you). The same from a terminal:
