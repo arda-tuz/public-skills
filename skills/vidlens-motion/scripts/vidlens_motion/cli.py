@@ -270,12 +270,25 @@ def cmd_frames(a, rec) -> None:
             f"{len(numbers)} frames, and one call shows 64: to see every one, go on in spans of "
             f"{int(6400 / clip.fps) / 100:.2f} s with --from and --to; --every N skips frames"
         )
-    w = a.box[2] if a.box else clip.width
-    ims = sheets.pick(clip, numbers, int(min(w, a.width) if a.width else w), a.box)
+    view = a.box or (0, 0, clip.width, clip.height)
+    ims = sheets.view(clip, numbers, view, a.width, a.grid)
+    if a.other:
+        theirs, size = sheets.beside(a.other, clip, numbers, a.begins, view, a.width, a.grid)
+        if abs(size[0] / size[1] / (clip.width / clip.height) - 1) > 0.02:
+            print(f"SHAPE {clip.width}x{clip.height} against {size[0]}x{size[1]}: the same box shows other places")
+        ims = [sheets.pair(x, y, name) for x, (y, name) in zip(ims, theirs, strict=True)]
+    extra = (
+        f"with-{_name(a.other.stem)}-{hashlib.sha1(f'{a.other.resolve()}|{a.begins}'.encode()).hexdigest()[:4]}"
+        if a.other
+        else ""
+    )
+    extra = "-".join(filter(None, (extra, a.grid and f"grid{a.grid}")))
     if a.single:
         paths = []
         for n, im in zip(numbers, ims, strict=True):
-            paths.append(str(rec.path("-".join(filter(None, (f"frame-{n:05d}", _tag(a.box, a.width)))) + ".png")))
+            paths.append(
+                str(rec.path("-".join(filter(None, (f"frame-{n:05d}", _tag(a.box, a.width), extra))) + ".png"))
+            )
             sheets.write(Path(paths[-1]), im)
         print("\n".join(paths))
         return
@@ -285,7 +298,7 @@ def cmd_frames(a, rec) -> None:
         which = f"{numbers[0]}-to-{numbers[-1]}" + (f"-every{a.every}" if a.every > 1 else "")
     else:
         which = f"{numbers[0]}-to-{numbers[-1]}-{hashlib.sha1(str(numbers).encode()).hexdigest()[:6]}"
-    tag = "-".join(filter(None, (which, _tag(a.box, a.width and f"w{a.width}"))))
+    tag = "-".join(filter(None, (which, _tag(a.box, a.width and f"w{a.width}"), extra)))
     parts = sheets.pages(ims, [str(n) for n in numbers])
     for k, part in enumerate(parts, 1):
         name = f"frames-{tag}{f'-{k}of{len(parts)}' if len(parts) > 1 else ''}.png"
@@ -388,8 +401,16 @@ def cmd_measure(a, rec) -> None:
     floors = dict(
         brightness=1.0, brightest=1.5, changed=1.0, share=0.3, x=1.5, y=1.5, width=2.0, height=2.0, pieces=1.0
     )
+    drawn = query.drawings(table[:, names.index("changed")]) if "changed" in names else []
+    if drawn:
+        data["new_drawings"] = [fr.first + i for i in drawn]
+        out.append(
+            f" new drawing on the frames {', '.join(map(str, data['new_drawings']))}; next to no change between them"
+        )
     for i, name in enumerate(names):
         y = table[:, i]
+        if drawn and name == "changed":
+            continue
         if name not in floors or np.isnan(y).sum() > len(y) - 6:
             continue
         unit = {"changed": " [% of the region]", "share": f" of {a.colour} [% of the region]"}.get(name, "")
@@ -543,7 +564,17 @@ def main() -> None:
     c.add_argument("--at", type=_frame_list, help="frame numbers, e.g. 83,84,85,91")
     c.add_argument("--every", type=_least(1), default=1, help="with --from/--to: every n-th frame")
     c.add_argument("--box", type=_box, help="crop x,y,width,height")
-    c.add_argument("--width", type=_least(16), help="width of one picture on the sheet")
+    c.add_argument(
+        "--width", type=_least(16), help="width of one picture on the sheet; more than the box has enlarges it"
+    )
+    c.add_argument(
+        "--with",
+        dest="other",
+        type=Path,
+        help="the same moments of a rebuild beside them: a video, or its single rendered frames as out_%%03d.jpg",
+    )
+    c.add_argument("--begins", type=_least(0), default=0, help="frame of the clip with which the rebuild begins")
+    c.add_argument("--grid", type=_least(5), help="lines with their coordinates every so many pixels of the clip")
     c.add_argument("--single", action="store_true", help="one lossless file per frame instead of a sheet")
     c = add(
         "track",

@@ -4,8 +4,8 @@
 #   setup.sh            install what is missing into ${VIDLENS_MOTION_HOME:-~/.local/share/vidlens-motion}
 #   setup.sh --check    only say what is there and what is missing
 #
-# Installed: a Python environment (about 5 GB, most of it GPU libraries), the models for following objects (SAM 2.1 tiny)
-# and for joints (ViTPose+ base), and a link to the command in ~/.local/bin. Expected from the system: ffmpeg and uv.
+# Installed: a Python environment (about 6 GB, most of it GPU libraries), the models for following objects (SAM 2.1 tiny)
+# and for joints (ViTPose+ large), and a link to the command in ~/.local/bin. Expected from the system: ffmpeg and uv.
 # An NVIDIA GPU with about 1 GB of free memory makes `track` fast; without one it runs on the processor, many times
 # slower. The rest needs no GPU. What is said in a clip is read with the skill vidlens-study, if it is installed.
 set -euo pipefail

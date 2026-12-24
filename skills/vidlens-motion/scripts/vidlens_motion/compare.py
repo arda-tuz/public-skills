@@ -277,6 +277,14 @@ def _rests(s: Scan, e) -> bool:
     return len(around) > 0 and len(inside) > 0 and float(np.median(inside)) < 0.4 * float(np.median(around))
 
 
+def _glow(s: Scan, e) -> np.ndarray:
+    """Brightness (0-255) in the place of a flash, against the frames just before it."""
+    x, y, w, h = (round(v / s.frames.scale) for v in e.box)
+    lo = max(0, e.start - 3)
+    y0 = np.array([im[y : y + h, x : x + w].mean() for im in s.frames.images[lo : e.end + 4]])
+    return y0 - y0[: max(1, e.start - lo)].mean()
+
+
 def _events(a: Scan, b: Scan, n: int, moved: np.ndarray, known: np.ndarray) -> list[str]:
     def shake(e) -> bool | None:
         """Whether both videos shake alike during this event, None where it cannot be told."""
@@ -303,6 +311,20 @@ def _events(a: Scan, b: Scan, n: int, moved: np.ndarray, known: np.ndarray) -> l
             continue
         near = [o for o in free if o.kind == e.kind and abs(o.start - e.start) <= 15]
         where = a.frames.numbers[e.start]
+        if e.kind == "flash" and e.box:
+            x, y = _glow(a, e), _glow(b, e)
+            k, m = (int(np.abs(v).argmax()) for v in (x, y))
+            if abs(k - m) <= 1 and abs(x - y).max() <= 0.35 * abs(x[k]):
+                good += 1
+                free = [o for o in free if o not in near]
+                continue
+            if not near:
+                first = a.frames.numbers[max(0, e.start - 3)]
+                out.append(
+                    f"flash at frame {where} differs: {e.text}. In this place ({','.join(map(str, e.box))}) the original goes "
+                    f"{x[k]:+.0f} by frame {first + k}, the rebuild {y[m]:+.0f} by frame {first + m}, and {y[k]:+.0f} at frame {first + k}"
+                )
+                continue
         if not near:
             out.append(f"MISSING {e.kind} at frame {where}: {e.text}")
             continue

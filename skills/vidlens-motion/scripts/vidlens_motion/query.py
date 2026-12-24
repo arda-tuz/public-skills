@@ -127,3 +127,18 @@ def fit(f: np.ndarray, y: np.ndarray, fps: float, floor: float | None) -> list[c
     if len(y) < 5:
         raise ClipError("a curve needs at least 5 values")
     return curves.explain(f, y, fps, floor or max(0.004 * float(np.ptp(y)), 2 * curves.noise_of(y), 1e-9))
+
+
+def drawings(changed: np.ndarray) -> list[int]:
+    """Frames on which a region is drawn anew, for the spans in which it stands (nearly) still between them."""
+    wide = np.r_[0, 0, changed, 0, 0]
+    beside = np.maximum(wide[1:-3], wide[3:-1])
+    near = np.maximum(beside, np.maximum(wide[:-4], wide[4:]))
+    step = (changed > 0.4) & (changed > 3 * beside)
+    moves = step | (changed > np.maximum(0.4, 0.25 * near))
+    at = np.flatnonzero(step)
+    out: list[int] = []
+    for group in np.split(at, np.flatnonzero(np.diff(at) > 6) + 1):
+        if len(group) >= 5 and len(group) > 0.85 * moves[group[0] : group[-1] + 1].sum():
+            out += group.tolist()
+    return out

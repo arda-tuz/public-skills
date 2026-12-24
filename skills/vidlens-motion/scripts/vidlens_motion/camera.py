@@ -258,7 +258,10 @@ def describe(poses: np.ndarray, w: int, h: int, scale: float) -> tuple[np.ndarra
 
 
 def leftover(images: np.ndarray, poses: np.ndarray, cuts: set[int]) -> np.ndarray:
-    """Share of the picture that still changes from the frame before once the camera is taken out."""
+    """Share of the picture that still changes from the frame before once the camera is taken out.
+
+    Taking the camera out can only make this less. Where it makes it more, as in a freeze that a smooth camera path runs
+    through, the path is wrong for that frame and the plain change counts."""
     n = len(images)
     h, w = images[0].shape[:2]
     out = np.zeros(n)
@@ -271,4 +274,6 @@ def leftover(images: np.ndarray, poses: np.ndarray, cuts: set[int]) -> np.ndarra
             a = cv2.warpAffine(a, step, (w, h))
             inside = cv2.warpAffine(np.full((h, w), 255, np.uint8), step, (w, h)) > 250
         out[i] = (change(a, images[i]) > 14)[inside].mean()
+        if a is not images[i - 1]:
+            out[i] = min(out[i], (change(images[i - 1], images[i]) > 14).mean())
     return out

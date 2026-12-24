@@ -257,8 +257,17 @@ def _freezes(changed, left, cuts) -> list[Event]:
         while j + 1 < n and j - i < 90:
             if left[j + 1] <= 0.4 * before:
                 j += 1
-            elif spikes == 0 and j + 2 < n and left[j + 2] <= 0.4 * before and left[j + 1] < before and j > i:
-                j, spikes = j + 2, 1  # a flash that ends inside the freeze
+            elif (
+                spikes == 0
+                and j > i
+                and j + 2 < n
+                and left[j + 1] < before
+                and max(left[j], left[j + 2]) <= 0.05 * before
+            ):
+                j, spikes = (
+                    j + 2,
+                    1,
+                )  # a flash between two frames that stand still; the next drawing of a slow cycle is none
             else:
                 break
         long, quiet = j - i + 1, float(np.median(left[i : j + 1]))
@@ -281,7 +290,9 @@ def _freezes(changed, left, cuts) -> list[Event]:
             # in hand-drawn animation every drawing stands for a few frames: then a stop of that length is only its rhythm
             lo = max(1, i - 60)
             rests = _lengths(np.r_[left[lo:i] <= 0.4 * before, False, left[j + 1 : j + 61] <= 0.4 * before])
-            sudden = sudden and sum(0.6 * long <= r <= 1.7 * long for r in rests) < 3
+            # a freeze stands still in each of its frames; motion that only gets smaller or comes in steps does not
+            moves = np.sort(left[i : j + 1])[: long - spikes] > 0.25 * before
+            sudden = sudden and not moves.any() and sum(0.6 * long <= r <= 1.7 * long for r in rests) < 3
             what = "the whole picture" if full else "the action; effects, HUD or camera go on"
             if sudden and long <= 40:
                 out.append(
@@ -294,7 +305,7 @@ def _freezes(changed, left, cuts) -> list[Event]:
                         values=dict(frames=long, full=full),
                     )
                 )
-            elif quiet < min(0.25 * before, 0.05) and 6 <= long <= 60:
+            elif quiet < min(0.25 * before, 0.05) and moves.mean() < 0.15 and 6 <= long <= 60:
                 out.append(
                     Event(
                         "pause",
