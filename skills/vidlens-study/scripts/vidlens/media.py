@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ctypes
+import hashlib
 import json
 import math
 import shutil
@@ -222,10 +223,11 @@ def grab(video: Video, jobs: list[tuple[float, Path, tuple[float, float, float, 
 def download(url: str, folder: Path) -> Path:
     """Fetch a web video at up to 1080p, preferring codecs that this GPU decodes (H.264, then VP9, then AV1)."""
     folder.mkdir(parents=True, exist_ok=True)
+    which = hashlib.sha256(url.encode()).hexdigest()[:8]  # many sites give every video the same name
     cmd = [
         sys.executable, "-m", "yt_dlp", "--no-playlist", "--quiet", "--no-warnings", "--no-simulate",
         "-S", "res:1080,vcodec:h264,acodec", "--merge-output-format", "mkv", "--embed-metadata", "--embed-chapters",
-        "-o", str(folder / "%(id)s.%(ext)s"), "--print", "after_move:filepath",
+        "-o", str(folder / f"%(id)s-{which}.%(ext)s"), "--print", "after_move:filepath",
     ]  # fmt: skip
     for runtime in ("deno", "node", "bun"):
         if shutil.which(runtime):
